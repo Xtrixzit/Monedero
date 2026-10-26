@@ -1,0 +1,29 @@
+# Entregables
+
+## Panel de resumen mensual
+- [x] La app muestra un panel con ingresos, gastos y saldo del mes seleccionado.
+- [x] La app muestra el gasto por categoría con barras de progreso y estado visual.
+- [x] La app muestra cuánto queda disponible por categoría durante el mes seleccionado.
+- [x] La app muestra un gráfico de tendencia mes a mes para comparar la evolución de ingresos y gastos.
+- [x] La app muestra análisis automáticos en lenguaje sencillo, incluyendo mensajes del tipo “Comer fuera está un 32 % por encima del presupuesto” cuando exista un presupuesto comparable.
+
+## Movimientos y categorías
+- [x] El usuario puede registrar ingresos y gastos con fecha, importe, descripción y categoría.
+- [x] El usuario puede editar y eliminar ingresos y gastos.
+- [x] Los movimientos se organizan mediante categorías de ingresos y gastos.
+- [x] El historial permite revisar los movimientos del mes seleccionado, buscar por descripción o categoría y acceder a añadir un movimiento.
+
+## Presupuestos mensuales
+- [x] El usuario puede definir y actualizar un presupuesto mensual para cada categoría de gasto.
+- [x] La app calcula gasto, límite y restante por categoría.
+- [x] La app distingue visualmente las categorías dentro de presupuesto y las que lo superan.
+
+## CSV
+- [x] El usuario puede importar movimientos desde un archivo CSV.
+- [x] La importación valida encabezados, tipos, importes y fechas ISO estrictas, y muestra una previsualización antes de incorporar filas.
+- [x] El usuario puede exportar los datos de presupuesto y movimientos a CSV.
+
+## Persistencia local y experiencia móvil
+- [x] Todos los datos se mantienen en el navegador mediante almacenamiento local, sin requerir cuenta ni servidor.
+- [x] La navegación y los formularios funcionan en orientación vertical y con controles cómodos para uso con una mano.
+- [x] La aplicación usa la dirección visual Neón Nocturno y conserva los identificadores del starter Expo.

@@ -1,48 +1,106 @@
-import { ScrollView, Text, View, TouchableOpacity } from "react-native";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { router } from "expo-router";
+import { useMemo, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
+import { Card, BudgetBar, InsightCard, Metric, MonthSwitcher, MovementRow, SectionTitle, TrendChart } from "@/components/budget";
 import { ScreenContainer } from "@/components/screen-container";
+import { useColors } from "@/hooks/use-colors";
+import { formatCurrency, getCategoryRows, getInsight, getMonthMovements, getSummary, getTrend, monthKey, shiftMonth, useBudget } from "@/lib/budget-store";
 
-/**
- * Home Screen - NativeWind Example
- *
- * This template uses NativeWind (Tailwind CSS for React Native).
- * You can use familiar Tailwind classes directly in className props.
- *
- * Key patterns:
- * - Use `className` instead of `style` for most styling
- * - Theme colors: use tokens directly (bg-background, text-foreground, bg-primary, etc.); no dark: prefix needed
- * - Responsive: standard Tailwind breakpoints work on web
- * - Custom colors defined in tailwind.config.js
- */
 export default function HomeScreen() {
+  const colors = useColors();
+  const { data, isHydrated } = useBudget();
+  const [month, setMonth] = useState(monthKey());
+  const summary = useMemo(() => getSummary(data, month), [data, month]);
+  const rows = useMemo(() => getCategoryRows(data, month), [data, month]);
+  const trend = useMemo(() => getTrend(data, month), [data, month]);
+  const insight = useMemo(() => getInsight(rows), [rows]);
+  const recent = useMemo(() => getMonthMovements(data, month).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4), [data, month]);
+  const balance = summary.income - summary.expense;
+  const totalBudget = rows.reduce((total, row) => total + row.limit, 0);
+  const totalRemaining = totalBudget - summary.expense;
+
   return (
-    <ScreenContainer className="p-6">
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <View className="flex-1 gap-8">
-          {/* Hero Section */}
-          <View className="items-center gap-2">
-            <Text className="text-4xl font-bold text-foreground">Welcome</Text>
-            <Text className="text-base text-muted text-center">
-              Edit app/(tabs)/index.tsx to get started
-            </Text>
+    <ScreenContainer containerClassName="bg-background" safeAreaClassName="bg-background">
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+        <View style={styles.content}>
+          <View style={styles.topLine}>
+            <View>
+              <Text style={[styles.kicker, { color: "#B8F500" }]}>PRESUPUESTO PERSONAL</Text>
+              <Text style={[styles.greeting, { color: colors.text }]}>Tu dinero, en claro.</Text>
+            </View>
+            <Pressable onPress={() => router.push("/movimientos")} style={[styles.iconButton, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+              <MaterialIcons name="add" size={22} color="#B8F500" />
+            </Pressable>
           </View>
 
-          {/* Example Card */}
-          <View className="w-full max-w-sm self-center bg-surface rounded-2xl p-6 shadow-sm border border-border">
-            <Text className="text-lg font-semibold text-foreground mb-2">NativeWind Ready</Text>
-            <Text className="text-sm text-muted leading-relaxed">
-              Use Tailwind CSS classes directly in your React Native components.
-            </Text>
+          <View style={styles.monthRow}>
+            <MonthSwitcher month={month} onChange={(direction) => setMonth(shiftMonth(month, direction === "prev" ? -1 : 1))} />
+            <Text style={[styles.savedLabel, { color: colors.muted }]}>{isHydrated ? "Guardado en este navegador" : "Cargando tus datos…"}</Text>
           </View>
 
-          {/* Example Button */}
-          <View className="items-center">
-            <TouchableOpacity className="bg-primary px-6 py-3 rounded-full active:opacity-80">
-              <Text className="text-background font-semibold">Get Started</Text>
-            </TouchableOpacity>
-          </View>
+          <Card accent style={styles.heroCard}>
+            <View style={styles.heroHeader}>
+              <View>
+                <Text style={[styles.heroLabel, { color: colors.muted }]}>SALDO DISPONIBLE</Text>
+                <Text style={[styles.heroAmount, { color: colors.text }]}>{formatCurrency(balance)}</Text>
+              </View>
+              <View style={styles.pulse}><View style={styles.pulseDot} /><Text style={styles.pulseText}>EN CONTROL</Text></View>
+            </View>
+            <View style={styles.metricsRow}>
+              <Metric label="Ingresos" value={formatCurrency(summary.income)} tone="income" />
+              <Metric label="Gastos" value={formatCurrency(summary.expense)} tone="expense" />
+              <Metric label="Queda" value={totalBudget ? formatCurrency(totalRemaining) : "—"} tone="neutral" />
+            </View>
+          </Card>
+
+          <InsightCard title={insight.title} body={insight.body} tone={insight.tone} />
+
+          <SectionTitle eyebrow="Ritmo mensual" title="Gasto por categoría" action="Editar límites" onAction={() => router.push("/presupuestos")} />
+          <Card>
+            {rows.filter((row) => row.spent > 0 || row.limit > 0).map((row) => <BudgetBar key={row.category} row={row} maxSpent={summary.expense} />)}
+            {!rows.some((row) => row.spent > 0 || row.limit > 0) ? <Text style={[styles.emptyText, { color: colors.muted }]}>Añade tu primer movimiento para ver el ritmo de gasto.</Text> : null}
+            <Pressable onPress={() => router.push("/presupuestos")} style={[styles.cardAction, { borderTopColor: colors.border }]}>
+              <Text style={[styles.cardActionText, { color: "#72DDF7" }]}>Ver todos los límites</Text><MaterialIcons name="arrow-forward" size={16} color="#72DDF7" />
+            </Pressable>
+          </Card>
+
+          <SectionTitle eyebrow="Seis meses" title="La película completa" />
+          <Card>
+            <TrendChart points={trend} />
+          </Card>
+
+          <SectionTitle eyebrow="Actividad reciente" title="Últimos movimientos" action="Ver todos" onAction={() => router.push("/movimientos")} />
+          <Card style={styles.lastCard}>
+            {recent.map((movement) => <MovementRow key={movement.id} movement={movement} onPress={() => router.push("/movimientos")} />)}
+            {!recent.length ? <Text style={[styles.emptyText, { color: colors.muted }]}>Todavía no hay movimientos en este mes.</Text> : null}
+          </Card>
         </View>
       </ScrollView>
     </ScreenContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  scrollContent: { paddingBottom: 26 },
+  content: { width: "100%", maxWidth: 620, alignSelf: "center", paddingHorizontal: 18, paddingTop: 12 },
+  topLine: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 14 },
+  kicker: { fontSize: 10, fontWeight: "900", letterSpacing: 1.5, marginBottom: 5 },
+  greeting: { fontSize: 28, fontWeight: "900", letterSpacing: -1.1 },
+  iconButton: { width: 42, height: 42, borderRadius: 15, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  monthRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 },
+  savedLabel: { fontSize: 10, fontWeight: "600" },
+  heroCard: { padding: 20, backgroundColor: "#161A2B" },
+  heroHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 22 },
+  heroLabel: { fontSize: 11, fontWeight: "800", letterSpacing: 1.1, marginBottom: 7 },
+  heroAmount: { fontSize: 39, fontWeight: "900", letterSpacing: -1.5 },
+  pulse: { flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 7, paddingHorizontal: 9, borderRadius: 999, backgroundColor: "rgba(184,245,0,0.10)" },
+  pulseDot: { width: 6, height: 6, borderRadius: 4, backgroundColor: "#B8F500" },
+  pulseText: { color: "#B8F500", fontSize: 9, fontWeight: "900", letterSpacing: 0.6 },
+  metricsRow: { flexDirection: "row", gap: 12, paddingTop: 16, borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.08)" },
+  cardAction: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7, borderTopWidth: 1, marginTop: 2, paddingTop: 14 },
+  cardActionText: { fontSize: 13, fontWeight: "800" },
+  emptyText: { fontSize: 13, lineHeight: 19, paddingVertical: 10 },
+  lastCard: { paddingTop: 5, paddingBottom: 6 },
+});
