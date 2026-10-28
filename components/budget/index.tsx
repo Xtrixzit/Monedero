@@ -4,13 +4,14 @@ import Svg, { Circle, Line, Polyline, Text as SvgText } from "react-native-svg";
 
 import { useColors } from "@/hooks/use-colors";
 import { formatCurrency, monthLabel, shortDate, type BudgetMovement, type CategoryRow, type TrendPoint } from "@/lib/budget-store";
+import { GlassSurface } from "@/components/glass";
 
 export function Card({ children, style, accent }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; accent?: boolean }) {
   const colors = useColors();
   return (
-    <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }, accent && { borderColor: "#B8F500" }, style]}>
+    <GlassSurface intensity={accent ? "strong" : "regular"} style={[styles.card, { borderColor: accent ? colors.primary : colors.border }, style]}>
       {children}
-    </View>
+    </GlassSurface>
   );
 }
 
@@ -62,7 +63,7 @@ export function BudgetBar({ row, maxSpent }: { row: CategoryRow; maxSpent: numbe
         </View>
         <Text style={[styles.categoryAmount, { color: colors.text }]}>{formatCurrency(row.spent)}</Text>
       </View>
-      <View style={styles.barTrack}>
+      <View style={[styles.barTrack, { backgroundColor: `${colors.muted}20` }]}>
         <View style={[styles.barFill, { width: `${Math.max(fillWidth * 100, row.spent > 0 ? 3 : 0)}%`, backgroundColor: fillColor }]} />
       </View>
       <View style={styles.budgetRowBottom}>

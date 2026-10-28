@@ -1,9 +1,10 @@
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { router } from "expo-router";
-import { useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useEffect, useMemo, useState } from "react";
+import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { Card, BudgetBar, InsightCard, Metric, MonthSwitcher, MovementRow, SectionTitle, TrendChart } from "@/components/budget";
+import { ThemePicker } from "@/components/theme-picker";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
 import { formatCurrency, getCategoryRows, getInsight, getMonthMovements, getSummary, getTrend, monthKey, shiftMonth, useBudget } from "@/lib/budget-store";
@@ -12,6 +13,15 @@ export default function HomeScreen() {
   const colors = useColors();
   const { data, isHydrated } = useBudget();
   const [month, setMonth] = useState(monthKey());
+  const pulse = useMemo(() => new Animated.Value(0), []);
+  useEffect(() => {
+    const loop = Animated.loop(Animated.sequence([
+      Animated.timing(pulse, { toValue: 1, duration: 1200, useNativeDriver: true }),
+      Animated.timing(pulse, { toValue: 0, duration: 1200, useNativeDriver: true }),
+    ]));
+    loop.start();
+    return () => loop.stop();
+  }, [pulse]);
   const summary = useMemo(() => getSummary(data, month), [data, month]);
   const rows = useMemo(() => getCategoryRows(data, month), [data, month]);
   const trend = useMemo(() => getTrend(data, month), [data, month]);
@@ -30,9 +40,12 @@ export default function HomeScreen() {
               <Text style={[styles.kicker, { color: "#B8F500" }]}>ALCANCÍA MÓVIL</Text>
               <Text style={[styles.greeting, { color: colors.text }]}>Tu dinero, en claro.</Text>
             </View>
-            <Pressable onPress={() => router.push("/movimientos")} style={[styles.iconButton, { borderColor: colors.border, backgroundColor: colors.surface }]}>
-              <MaterialIcons name="add" size={22} color="#B8F500" />
-            </Pressable>
+            <View style={styles.actions}>
+              <ThemePicker />
+              <Pressable onPress={() => router.push("/movimientos")} style={[styles.iconButton, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+                <MaterialIcons name="add" size={22} color={colors.primary} />
+              </Pressable>
+            </View>
           </View>
 
           <View style={styles.monthRow}>
@@ -46,7 +59,7 @@ export default function HomeScreen() {
                 <Text style={[styles.heroLabel, { color: colors.muted }]}>SALDO DISPONIBLE</Text>
                 <Text style={[styles.heroAmount, { color: colors.text }]}>{formatCurrency(balance)}</Text>
               </View>
-              <View style={styles.pulse}><View style={styles.pulseDot} /><Text style={styles.pulseText}>EN CONTROL</Text></View>
+              <View style={styles.pulse}><Animated.View style={[styles.pulseDot, { transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.7] }) }], opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 0.45] }) }]} /><Text style={styles.pulseText}>EN CONTROL</Text></View>
             </View>
             <View style={styles.metricsRow}>
               <Metric label="Ingresos" value={formatCurrency(summary.income)} tone="income" />
@@ -89,9 +102,10 @@ const styles = StyleSheet.create({
   kicker: { fontSize: 10, fontWeight: "900", letterSpacing: 1.5, marginBottom: 5 },
   greeting: { fontSize: 28, fontWeight: "900", letterSpacing: -1.1 },
   iconButton: { width: 42, height: 42, borderRadius: 15, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  actions: { flexDirection: "row", gap: 8 },
   monthRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 },
   savedLabel: { fontSize: 10, fontWeight: "600" },
-  heroCard: { padding: 20, backgroundColor: "#161A2B" },
+  heroCard: { padding: 20 },
   heroHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 22 },
   heroLabel: { fontSize: 11, fontWeight: "800", letterSpacing: 1.1, marginBottom: 7 },
   heroAmount: { fontSize: 39, fontWeight: "900", letterSpacing: -1.5 },

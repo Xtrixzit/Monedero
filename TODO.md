@@ -28,4 +28,8 @@
 - [x] Cada instalación comienza con ingresos, gastos y presupuestos en $0, sin datos de ejemplo.
 - [x] La primera instalación muestra un tutorial de tres pasos sobre registrar movimientos, importar CSV y fijar límites; el usuario puede saltarlo y no vuelve a verlo después de completarlo.
 - [x] La navegación y los formularios funcionan en orientación vertical y con controles cómodos para uso con una mano.
-- [x] La aplicación se llama Alcancía Móvil, usa la dirección visual Neón Nocturno y conserva el identificador Android del starter Expo.
+- [x] La aplicación se llama Alcancía Móvil, usa la dirección visual Liquid Glass Neón y conserva el identificador Android del starter Expo.
+- [x] La versión empaquetable de esta actualización es `1.2.0` con `versionCode 3`.
+- [x] La interfaz usa superficies Liquid Glass translúcidas con bordes suaves, brillos y elevación compartida entre las tarjetas.
+- [x] El usuario puede elegir tema Automático, Claro con fondo blanco u Oscuro con fondo negro; la preferencia se conserva localmente.
+- [x] Las tarjetas aparecen con una animación spring breve y el estado “En control” usa un pulso sutil sin bloquear la navegación.

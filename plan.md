@@ -6,21 +6,21 @@ Aplicación móvil de presupuesto personal para registrar ingresos y gastos con 
 
 Cada instalación comienza con movimientos y presupuestos en cero. En el primer uso se muestra un tutorial breve de tres pasos que explica cómo registrar movimientos, importar CSV y fijar límites; el usuario puede saltarlo y la app recuerda localmente que ya fue visto.
 
-La dirección visual aprobada es **Neón Nocturno**: panel oscuro y compacto, acentos eléctricos, tarjetas translúcidas y visualizaciones vibrantes para comunicar control y precisión sin parecer una app bancaria tradicional.
+La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño
 
 ### Movimiento de diseño
-Neón Nocturno, inspirado en dashboards de control nocturnos y herramientas de productividad con contraste alto.
+Liquid Glass Neón, inspirado en las capas translúcidas de iPhone y dashboards de productividad con contraste alto.
 
 ### Principios
 - La información crítica aparece primero: saldo, gasto del mes y cuánto queda.
 - El color comunica estado: lima para control, coral para sobrepresupuesto y azul eléctrico para ingresos.
-- Las superficies se sienten táctiles y ligeras mediante transparencias, bordes finos y radios generosos.
+- Las superficies se sienten táctiles y ligeras mediante transparencias, bordes finos, brillos superiores, elevación y radios generosos.
 - La densidad es intencional: módulos cortos, jerarquía clara y acciones accesibles con una mano.
 
 ### Filosofía de color
-El fondo azul carbón (#0D1020) reduce el ruido visual; el lima eléctrico (#B8F500) funciona como color propio de la marca y señal de progreso; el cian (#72DDF7) identifica ingresos y el coral (#FF7A6B) alerta sobre desviaciones. El blanco azulado se reserva para lecturas y el gris lavanda para contexto.
+El tema oscuro usa azul carbón (#0D1020) para reducir el ruido visual; el tema claro usa un blanco frío (#F4F7FB) para una lectura luminosa. El lima eléctrico funciona como color propio de la marca y señal de progreso; el cian identifica ingresos y el coral alerta sobre desviaciones.
 
 ### Paradigma de layout
 Un lienzo vertical de módulos apilados, con una cabecera de estado que actúa como tablero de mando y tarjetas que se deslizan visualmente hacia el historial. Se evita el grid rígido: los bloques cambian de peso según la prioridad del dato.
@@ -31,7 +31,7 @@ Un lienzo vertical de módulos apilados, con una cabecera de estado que actúa c
 - Etiqueta de mes como selector compacto tipo “chip” en la cabecera.
 
 ### Interacción y animación
-Los formularios deben abrirse en hojas o modales simples, con foco inmediato en el importe. Las pulsaciones usan feedback breve de opacidad/haptics sin movimientos decorativos. Las barras y el gráfico aparecen con una transición corta y estable; ninguna animación debe dificultar la lectura ni la navegación con una mano.
+Los formularios deben abrirse en hojas o modales simples, con foco inmediato en el importe. Las tarjetas Liquid Glass entran con una elevación spring corta, el estado “En control” respira con un pulso lento y las acciones conservan feedback breve de opacidad/haptics. Ninguna animación debe dificultar la lectura ni la navegación con una mano.
 
 ### Tipografía
 Space Grotesk para titulares, métricas y etiquetas de navegación; sistema sans para cuerpo y formularios. Los números grandes deben usar peso fuerte y tracking ligeramente cerrado.
@@ -62,6 +62,8 @@ El logotipo visual será una “P” modular formada por dos barras lima y una d
 - **Importar/Exportar**: modal accesible desde el botón de opciones; exporta movimientos y presupuestos en CSV, e importa con validación y previsualización antes de incorporar.
 - Navegación inferior con tres pestañas: Resumen, Movimientos y Presupuestos.
 - `components/onboarding.tsx`: tutorial de primer uso persistido localmente.
+- `components/glass.tsx`: superficies translúcidas y animación de entrada compartidas.
+- `components/theme-picker.tsx`: selector persistido de tema automático, claro u oscuro.
 
 ### Modelo de datos
 - Movimiento: `id`, `type` (`income`/`expense`), `amount`, `category`, `description`, `date`.
