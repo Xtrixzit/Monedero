@@ -8,8 +8,8 @@ const timestamp = bundleId.split(".").pop()?.replace(/^t/, "") ?? "";
 const schemeFromBundleId = `manus${timestamp}`;
 
 const env = {
-  appName: "Presupuesto personal",
-  appSlug: "presupuestar",
+  appName: "Alcancía Móvil",
+  appSlug: "alcancia-movil",
   logoUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663679434411/oOSkoeruuyPbpHZE.png",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
@@ -26,7 +26,7 @@ const publicRuntime = {
 const config: ExpoConfig = {
   name: env.appName,
   slug: env.appSlug,
-  version: "1.0.0",
+  version: "1.1.0",
   extra: publicRuntime,
   orientation: "portrait",
   icon: "./assets/images/icon.png",
@@ -42,6 +42,7 @@ const config: ExpoConfig = {
     },
     predictiveBackGestureEnabled: false,
     package: env.androidPackage,
+    versionCode: 2,
     permissions: ["POST_NOTIFICATIONS"],
     intentFilters: [{ action: "VIEW", autoVerify: true, data: [{ scheme: env.scheme, host: "*" }], category: ["BROWSABLE", "DEFAULT"] }],
   },

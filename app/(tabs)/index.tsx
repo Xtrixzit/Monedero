@@ -27,7 +27,7 @@ export default function HomeScreen() {
         <View style={styles.content}>
           <View style={styles.topLine}>
             <View>
-              <Text style={[styles.kicker, { color: "#B8F500" }]}>PRESUPUESTO PERSONAL</Text>
+              <Text style={[styles.kicker, { color: "#B8F500" }]}>ALCANCÍA MÓVIL</Text>
               <Text style={[styles.greeting, { color: colors.text }]}>Tu dinero, en claro.</Text>
             </View>
             <Pressable onPress={() => router.push("/movimientos")} style={[styles.iconButton, { borderColor: colors.border, backgroundColor: colors.surface }]}>

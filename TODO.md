@@ -25,5 +25,7 @@
 
 ## Persistencia local y experiencia móvil
 - [x] Todos los datos se mantienen en el navegador mediante almacenamiento local, sin requerir cuenta ni servidor.
+- [x] Cada instalación comienza con ingresos, gastos y presupuestos en $0, sin datos de ejemplo.
+- [x] La primera instalación muestra un tutorial de tres pasos sobre registrar movimientos, importar CSV y fijar límites; el usuario puede saltarlo y no vuelve a verlo después de completarlo.
 - [x] La navegación y los formularios funcionan en orientación vertical y con controles cómodos para uso con una mano.
-- [x] La aplicación usa la dirección visual Neón Nocturno y conserva los identificadores del starter Expo.
+- [x] La aplicación se llama Alcancía Móvil, usa la dirección visual Neón Nocturno y conserva el identificador Android del starter Expo.

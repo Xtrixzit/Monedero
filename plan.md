@@ -1,8 +1,10 @@
-# Plan de implementación — Presupuesto personal
+# Plan de implementación — Alcancía Móvil
 
 ## Alcance aprobado
 
 Aplicación móvil de presupuesto personal para registrar ingresos y gastos con categorías, definir presupuestos mensuales por categoría, consultar cuánto queda, analizar el gasto con paneles y tendencias mensuales, importar/exportar CSV y mantener todos los datos en el navegador mediante almacenamiento local, sin cuenta ni servidor.
+
+Cada instalación comienza con movimientos y presupuestos en cero. En el primer uso se muestra un tutorial breve de tres pasos que explica cómo registrar movimientos, importar CSV y fijar límites; el usuario puede saltarlo y la app recuerda localmente que ya fue visto.
 
 La dirección visual aprobada es **Neón Nocturno**: panel oscuro y compacto, acentos eléctricos, tarjetas translúcidas y visualizaciones vibrantes para comunicar control y precisión sin parecer una app bancaria tradicional.
 
@@ -49,9 +51,9 @@ El logotipo visual será una “P” modular formada por dos barras lima y una d
 
 ### Estado y persistencia
 - Crear `lib/budget-store.ts` como fuente única de tipos, datos de ejemplo, serialización y operaciones CRUD.
-- Persistir un documento versionado en `localStorage` en Web, con lectura segura y fallback a datos iniciales.
+- Persistir un documento versionado en almacenamiento local del navegador, con lectura segura y fallback a un documento vacío.
 - Mantener la selección de mes en estado de pantalla; derivar totales, presupuestos restantes y análisis desde movimientos y límites.
-- Sembrar datos de ejemplo útiles para que el panel no aparezca vacío en la primera visita; permitir limpiar todo desde el flujo de ajustes si se añade después.
+- Iniciar cada instalación con movimientos y presupuestos vacíos para que cada usuario introduzca sus propios valores.
 
 ### Navegación y pantallas
 - **Inicio**: resumen del mes, saldo, progreso de gasto, análisis en lenguaje sencillo, distribución por categoría, tendencia de seis meses y últimos movimientos.
@@ -59,6 +61,7 @@ El logotipo visual será una “P” modular formada por dos barras lima y una d
 - **Presupuestos**: límites mensuales por categoría, gasto actual, restante y edición rápida.
 - **Importar/Exportar**: modal accesible desde el botón de opciones; exporta movimientos y presupuestos en CSV, e importa con validación y previsualización antes de incorporar.
 - Navegación inferior con tres pestañas: Resumen, Movimientos y Presupuestos.
+- `components/onboarding.tsx`: tutorial de primer uso persistido localmente.
 
 ### Modelo de datos
 - Movimiento: `id`, `type` (`income`/`expense`), `amount`, `category`, `description`, `date`.

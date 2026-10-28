@@ -51,7 +51,7 @@ export const EXPENSE_CATEGORIES = [
 
 export const INCOME_CATEGORIES = ["Sueldo", "Freelance", "Otros ingresos"];
 
-const STORAGE_KEY = "presupuestar.local.v1";
+const STORAGE_KEY = "alcancia-movil.local.v1";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -111,63 +111,8 @@ function id(prefix: string) {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function isoDate(offset = 0) {
-  const value = new Date();
-  value.setDate(value.getDate() + offset);
-  return value.toISOString().slice(0, 10);
-}
-
 export function createSeedData(): BudgetData {
-  const current = monthKey();
-  const previous = shiftMonth(current, -1);
-  const twoAgo = shiftMonth(current, -2);
-  const threeAgo = shiftMonth(current, -3);
-  const fourAgo = shiftMonth(current, -4);
-  const fiveAgo = shiftMonth(current, -5);
-
-  const movements: BudgetMovement[] = [
-    { id: id("income"), type: "income", amount: 3200, category: "Sueldo", description: "Nómina mensual", date: isoDate(-2) },
-    { id: id("expense"), type: "expense", amount: 198, category: "Comer fuera", description: "Cena con amigos", date: isoDate(-3) },
-    { id: id("expense"), type: "expense", amount: 1100, category: "Vivienda", description: "Renta", date: isoDate(-5) },
-    { id: id("expense"), type: "expense", amount: 220, category: "Transporte", description: "Gasolina y metro", date: isoDate(-7) },
-    { id: id("expense"), type: "expense", amount: 175, category: "Ocio", description: "Concierto", date: isoDate(-10) },
-    { id: id("expense"), type: "expense", amount: 90, category: "Salud", description: "Farmacia", date: isoDate(-13) },
-    { id: id("expense"), type: "expense", amount: 80, category: "Compras", description: "Casa", date: isoDate(-15) },
-    { id: id("income"), type: "income", amount: 3070, category: "Sueldo", description: "Nómina mensual", date: `${previous}-05` },
-    { id: id("expense"), type: "expense", amount: 162, category: "Comer fuera", description: "Comidas de trabajo", date: `${previous}-09` },
-    { id: id("expense"), type: "expense", amount: 1110, category: "Vivienda", description: "Renta", date: `${previous}-04` },
-    { id: id("expense"), type: "expense", amount: 205, category: "Transporte", description: "Transporte", date: `${twoAgo}-13` },
-    { id: id("income"), type: "income", amount: 3100, category: "Sueldo", description: "Nómina mensual", date: `${twoAgo}-05` },
-    { id: id("expense"), type: "expense", amount: 145, category: "Comer fuera", description: "Comidas", date: `${twoAgo}-15` },
-    { id: id("expense"), type: "expense", amount: 1080, category: "Vivienda", description: "Renta", date: `${twoAgo}-04` },
-    { id: id("income"), type: "income", amount: 3020, category: "Sueldo", description: "Nómina mensual", date: `${threeAgo}-05` },
-    { id: id("expense"), type: "expense", amount: 181, category: "Comer fuera", description: "Comidas", date: `${threeAgo}-14` },
-    { id: id("expense"), type: "expense", amount: 1090, category: "Vivienda", description: "Renta", date: `${threeAgo}-04` },
-    { id: id("income"), type: "income", amount: 2990, category: "Sueldo", description: "Nómina mensual", date: `${fourAgo}-05` },
-    { id: id("expense"), type: "expense", amount: 138, category: "Comer fuera", description: "Comidas", date: `${fourAgo}-11` },
-    { id: id("expense"), type: "expense", amount: 1060, category: "Vivienda", description: "Renta", date: `${fourAgo}-04` },
-    { id: id("income"), type: "income", amount: 2980, category: "Sueldo", description: "Nómina mensual", date: `${fiveAgo}-05` },
-    { id: id("expense"), type: "expense", amount: 152, category: "Comer fuera", description: "Comidas", date: `${fiveAgo}-12` },
-    { id: id("expense"), type: "expense", amount: 1050, category: "Vivienda", description: "Renta", date: `${fiveAgo}-04` },
-  ];
-
-  const limitByCategory: Record<string, number> = {
-    "Comer fuera": 150,
-    Vivienda: 1200,
-    Transporte: 300,
-    Ocio: 250,
-    Salud: 180,
-    Compras: 240,
-    Otros: 150,
-  };
-
-  const budgets = Object.entries(limitByCategory).flatMap(([category, limit]) => [
-    { month: current, category, limit },
-    { month: previous, category, limit },
-    { month: twoAgo, category, limit },
-  ]);
-
-  return { version: 1, movements, budgets };
+  return { version: 1, movements: [], budgets: [] };
 }
 
 function normalizeData(raw: unknown): BudgetData | null {

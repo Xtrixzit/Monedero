@@ -54,8 +54,8 @@ export default function MovementsScreen() {
     if (Platform.OS !== "web") Alert.alert("Eliminar movimiento", `¿Quieres eliminar “${movement.description}”?`, [{ text: "Cancelar", style: "cancel" }, { text: "Eliminar", style: "destructive", onPress: () => deleteMovement(movement.id) }]);
   };
   const exportAll = () => {
-    downloadCsv(`presupuestar-movimientos-${month}.csv`, exportMovementsCsv(data));
-    setTimeout(() => downloadCsv(`presupuestar-presupuestos-${month}.csv`, exportBudgetsCsv(data)), 180);
+    downloadCsv(`alcancia-movil-movimientos-${month}.csv`, exportMovementsCsv(data));
+    setTimeout(() => downloadCsv(`alcancia-movil-presupuestos-${month}.csv`, exportBudgetsCsv(data)), 180);
   };
   const previewImport = () => setPreview(validateMovementCsv(csvText));
   const confirmImport = () => {

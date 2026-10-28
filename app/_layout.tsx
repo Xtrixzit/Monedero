@@ -9,6 +9,7 @@ import { Platform } from "react-native";
 import "@/lib/_core/nativewind-pressable";
 import { ThemeProvider } from "@/lib/theme-provider";
 import { BudgetProvider } from "@/lib/budget-store";
+import { Onboarding } from "@/components/onboarding";
 import {
   SafeAreaFrameContext,
   SafeAreaInsetsContext,
@@ -56,6 +57,7 @@ export default function RootLayout() {
               <Stack.Screen name="oauth/callback" />
             </Stack>
             <StatusBar style="light" />
+            <Onboarding />
           </BudgetProvider>
         </QueryClientProvider>
       </trpc.Provider>
