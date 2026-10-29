@@ -1,1 +1,1 @@
-{"routes":[{"path":"/","title":"Resumen"},{"path":"/movimientos","title":"Movimientos"},{"path":"/presupuestos","title":"Presupuestos"}]}
+{"routes":[{"path":"/","title":"Resumen"},{"path":"/movimientos","title":"Movimientos"},{"path":"/presupuestos","title":"Presupuestos"},{"path":"/ajustes","title":"Ajustes"}]}

@@ -37,7 +37,7 @@ export default function HomeScreen() {
         <View style={styles.content}>
           <View style={styles.topLine}>
             <View>
-              <Text style={[styles.kicker, { color: "#B8F500" }]}>ALCANCÍA MÓVIL</Text>
+              <Text style={[styles.kicker, { color: "#55DDD2" }]}>ALCANCÍA MÓVIL</Text>
               <Text style={[styles.greeting, { color: colors.text }]}>Tu dinero, en claro.</Text>
             </View>
             <View style={styles.actions}>
@@ -75,7 +75,7 @@ export default function HomeScreen() {
             {rows.filter((row) => row.spent > 0 || row.limit > 0).map((row) => <BudgetBar key={row.category} row={row} maxSpent={summary.expense} />)}
             {!rows.some((row) => row.spent > 0 || row.limit > 0) ? <Text style={[styles.emptyText, { color: colors.muted }]}>Añade tu primer movimiento para ver el ritmo de gasto.</Text> : null}
             <Pressable onPress={() => router.push("/presupuestos")} style={[styles.cardAction, { borderTopColor: colors.border }]}>
-              <Text style={[styles.cardActionText, { color: "#72DDF7" }]}>Ver todos los límites</Text><MaterialIcons name="arrow-forward" size={16} color="#72DDF7" />
+              <Text style={[styles.cardActionText, { color: "#72B8FF" }]}>Ver todos los límites</Text><MaterialIcons name="arrow-forward" size={16} color="#72B8FF" />
             </Pressable>
           </Card>
 
@@ -110,8 +110,8 @@ const styles = StyleSheet.create({
   heroLabel: { fontSize: 11, fontWeight: "800", letterSpacing: 1.1, marginBottom: 7 },
   heroAmount: { fontSize: 39, fontWeight: "900", letterSpacing: -1.5 },
   pulse: { flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 7, paddingHorizontal: 9, borderRadius: 999, backgroundColor: "rgba(184,245,0,0.10)" },
-  pulseDot: { width: 6, height: 6, borderRadius: 4, backgroundColor: "#B8F500" },
-  pulseText: { color: "#B8F500", fontSize: 9, fontWeight: "900", letterSpacing: 0.6 },
+  pulseDot: { width: 6, height: 6, borderRadius: 4, backgroundColor: "#55DDD2" },
+  pulseText: { color: "#55DDD2", fontSize: 9, fontWeight: "900", letterSpacing: 0.6 },
   metricsRow: { flexDirection: "row", gap: 12, paddingTop: 16, borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.08)" },
   cardAction: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7, borderTopWidth: 1, marginTop: 2, paddingTop: 14 },
   cardActionText: { fontSize: 13, fontWeight: "800" },

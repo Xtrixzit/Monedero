@@ -13,10 +13,11 @@ La navegación seguirá siendo de tres pestañas para no dispersar la atención:
 - **Resumen**: panel ejecutivo, alertas inteligentes y acceso rápido a cambiar tema.
 - **Movimientos**: registro, búsqueda, filtros, CSV y futuras acciones rápidas.
 - **Presupuestos**: límites, progreso, metas y alertas de categorías.
+- **Ajustes**: cuenta local, seguridad, apariencia, alertas y privacidad del dispositivo.
 
 Funciones candidatas para la siguiente iteración, priorizadas por utilidad: metas de ahorro con progreso visual; alertas locales cuando una categoría alcance 80 % o supere su límite; duplicar un movimiento frecuente; gastos recurrentes; y un centro de “insights” que explique variaciones mes a mes. No se añadirá una cuarta pestaña hasta que una función necesite un espacio propio; metas y alertas pueden entrar primero como módulos dentro de Resumen para conservar una navegación clara.
 
-La compatibilidad inicial se validará con el mismo código Expo para iOS y Android: safe areas, modales nativos, teclado decimal, Share/CSV, AsyncStorage, expo-blur y navegación por gestos. La auditoría Expo Doctor debe permanecer en 21/21 comprobaciones; cualquier build nativo posterior usará el mismo bundle ID/package ya registrado.
+La compatibilidad inicial se validará con el mismo código Expo para iOS y Android: safe areas, modales nativos, teclado decimal, Share/CSV, AsyncStorage, SecureStore, expo-blur y navegación por gestos. La cuenta será explícitamente local: perfil y PIN del dispositivo, sin fingir una sesión web ni subir datos financieros. La auditoría Expo Doctor debe permanecer en 21/21 comprobaciones; cualquier build nativo posterior usará el mismo bundle ID/package ya registrado.
 
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 

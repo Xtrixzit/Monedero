@@ -5,11 +5,13 @@ import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "react-native-reanimated";
-import { Platform } from "react-native";
+import { Appearance, Platform } from "react-native";
 import "@/lib/_core/nativewind-pressable";
 import { ThemeProvider } from "@/lib/theme-provider";
 import { BudgetProvider } from "@/lib/budget-store";
 import { Onboarding } from "@/components/onboarding";
+import { AppLock } from "@/components/app-lock";
+import { AccountProvider } from "@/lib/account-store";
 import {
   SafeAreaFrameContext,
   SafeAreaInsetsContext,
@@ -27,6 +29,7 @@ const DEFAULT_WEB_FRAME: Rect = { x: 0, y: 0, width: 0, height: 0 };
 export const unstable_settings = { anchor: "(tabs)" };
 
 export default function RootLayout() {
+  const colorScheme = Appearance.getColorScheme() === "light" ? "light" : "dark";
   const initialInsets = initialWindowMetrics?.insets ?? DEFAULT_WEB_INSETS;
   const initialFrame = initialWindowMetrics?.frame ?? DEFAULT_WEB_FRAME;
   const [insets, setInsets] = useState<EdgeInsets>(initialInsets);
@@ -51,14 +54,17 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <trpc.Provider client={trpcClient} queryClient={queryClient}>
         <QueryClientProvider client={queryClient}>
+          <AccountProvider>
           <BudgetProvider>
             <Stack screenOptions={{ headerShown: false }}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="oauth/callback" />
             </Stack>
-            <StatusBar style="light" />
+            <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
             <Onboarding />
+            <AppLock />
           </BudgetProvider>
+          </AccountProvider>
         </QueryClientProvider>
       </trpc.Provider>
     </GestureHandlerRootView>

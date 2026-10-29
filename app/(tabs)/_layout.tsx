@@ -25,6 +25,7 @@ export default function TabLayout() {
       <Tabs.Screen name="index" options={{ title: "Resumen", tabBarIcon: ({ color }) => <MaterialIcons size={23} name="space-dashboard" color={color} /> }} />
       <Tabs.Screen name="movimientos" options={{ title: "Movimientos", tabBarIcon: ({ color }) => <MaterialIcons size={23} name="swap-vert" color={color} /> }} />
       <Tabs.Screen name="presupuestos" options={{ title: "Presupuestos", tabBarIcon: ({ color }) => <MaterialIcons size={23} name="donut-large" color={color} /> }} />
+      <Tabs.Screen name="ajustes" options={{ title: "Ajustes", tabBarIcon: ({ color }) => <MaterialIcons size={23} name="account-circle" color={color} /> }} />
     </Tabs>
   );
 }

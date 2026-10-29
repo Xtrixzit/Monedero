@@ -20,10 +20,10 @@ export function SectionTitle({ eyebrow, title, action, onAction }: { eyebrow?: s
   return (
     <View style={styles.sectionHeader}>
       <View style={{ flex: 1 }}>
-        {eyebrow ? <Text style={[styles.eyebrow, { color: "#B8F500" }]}>{eyebrow.toUpperCase()}</Text> : null}
+        {eyebrow ? <Text style={[styles.eyebrow, { color: "#55DDD2" }]}>{eyebrow.toUpperCase()}</Text> : null}
         <Text style={[styles.sectionTitle, { color: colors.text }]}>{title}</Text>
       </View>
-      {action && onAction ? <Pressable onPress={onAction} style={styles.linkButton}><Text style={[styles.linkText, { color: "#72DDF7" }]}>{action}</Text></Pressable> : null}
+      {action && onAction ? <Pressable onPress={onAction} style={styles.linkButton}><Text style={[styles.linkText, { color: "#72B8FF" }]}>{action}</Text></Pressable> : null}
     </View>
   );
 }
@@ -40,7 +40,7 @@ export function MonthSwitcher({ month, onChange }: { month: string; onChange: (m
 }
 
 export function Metric({ label, value, tone }: { label: string; value: string; tone: "income" | "expense" | "neutral" }) {
-  const toneColor = tone === "income" ? "#72DDF7" : tone === "expense" ? "#FF7A6B" : "#B8F500";
+  const toneColor = tone === "income" ? "#72B8FF" : tone === "expense" ? "#FF89A8" : "#55DDD2";
   const colors = useColors();
   return (
     <View style={styles.metric}>
@@ -53,7 +53,7 @@ export function Metric({ label, value, tone }: { label: string; value: string; t
 export function BudgetBar({ row, maxSpent }: { row: CategoryRow; maxSpent: number }) {
   const colors = useColors();
   const fillWidth = row.limit > 0 ? Math.min(row.spent / row.limit, 1) : row.spent > 0 ? 1 : 0;
-  const fillColor = row.limit > 0 && row.spent > row.limit ? "#FF7A6B" : "#B8F500";
+  const fillColor = row.limit > 0 && row.spent > row.limit ? "#FF89A8" : "#55DDD2";
   return (
     <View style={styles.budgetRow}>
       <View style={styles.budgetRowTop}>
@@ -68,7 +68,7 @@ export function BudgetBar({ row, maxSpent }: { row: CategoryRow; maxSpent: numbe
       </View>
       <View style={styles.budgetRowBottom}>
         <Text style={[styles.budgetMeta, { color: colors.muted }]}>{row.limit > 0 ? `${row.percentage}% de ${formatCurrency(row.limit)}` : "Sin límite definido"}</Text>
-        {row.limit > 0 ? <Text style={[styles.budgetMeta, { color: row.remaining < 0 ? "#FF7A6B" : colors.muted }]}>{row.remaining < 0 ? `${formatCurrency(Math.abs(row.remaining))} arriba` : `${formatCurrency(row.remaining)} queda`}</Text> : null}
+        {row.limit > 0 ? <Text style={[styles.budgetMeta, { color: row.remaining < 0 ? "#FF89A8" : colors.muted }]}>{row.remaining < 0 ? `${formatCurrency(Math.abs(row.remaining))} arriba` : `${formatCurrency(row.remaining)} queda`}</Text> : null}
       </View>
     </View>
   );
@@ -90,21 +90,21 @@ export function TrendChart({ points }: { points: TrendPoint[] }) {
   return (
     <View>
       <View style={styles.chartLegend}>
-        <View style={styles.legendItem}><View style={[styles.legendDot, { backgroundColor: "#72DDF7" }]} /><Text style={[styles.legendText, { color: colors.muted }]}>Ingresos</Text></View>
-        <View style={styles.legendItem}><View style={[styles.legendDot, { backgroundColor: "#FF7A6B" }]} /><Text style={[styles.legendText, { color: colors.muted }]}>Gastos</Text></View>
+        <View style={styles.legendItem}><View style={[styles.legendDot, { backgroundColor: "#72B8FF" }]} /><Text style={[styles.legendText, { color: colors.muted }]}>Ingresos</Text></View>
+        <View style={styles.legendItem}><View style={[styles.legendDot, { backgroundColor: "#FF89A8" }]} /><Text style={[styles.legendText, { color: colors.muted }]}>Gastos</Text></View>
       </View>
       <Svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`}>
         {[0, 1, 2].map((step) => {
           const gridY = chartTop + step * ((chartBottom - chartTop) / 2);
           return <Line key={step} x1={chartLeft} x2={chartRight} y1={gridY} y2={gridY} stroke={colors.border} strokeWidth="1" strokeDasharray="4 5" />;
         })}
-        <Polyline points={incomePoints} fill="none" stroke="#72DDF7" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <Polyline points={expensePoints} fill="none" stroke="#FF7A6B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <Polyline points={incomePoints} fill="none" stroke="#72B8FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <Polyline points={expensePoints} fill="none" stroke="#FF89A8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         {points.map((point, index) => (
-          <Circle key={`income-${point.month}`} cx={x(index)} cy={y(point.income)} r="4" fill={colors.surface} stroke="#72DDF7" strokeWidth="2" />
+          <Circle key={`income-${point.month}`} cx={x(index)} cy={y(point.income)} r="4" fill={colors.surface} stroke="#72B8FF" strokeWidth="2" />
         ))}
         {points.map((point, index) => (
-          <Circle key={`expense-${point.month}`} cx={x(index)} cy={y(point.expense)} r="4" fill={colors.surface} stroke="#FF7A6B" strokeWidth="2" />
+          <Circle key={`expense-${point.month}`} cx={x(index)} cy={y(point.expense)} r="4" fill={colors.surface} stroke="#FF89A8" strokeWidth="2" />
         ))}
         {points.map((point, index) => (
           <SvgText key={`label-${point.month}`} x={x(index)} y={height - 10} fill={colors.muted} fontSize="11" textAnchor="middle">{point.label}</SvgText>
@@ -120,20 +120,20 @@ export function MovementRow({ movement, onPress }: { movement: BudgetMovement; o
   return (
     <Pressable onPress={onPress} style={styles.movementRow}>
       <View style={[styles.movementIcon, { backgroundColor: isIncome ? "rgba(114,221,247,0.12)" : "rgba(255,122,107,0.12)" }]}>
-        <MaterialIcons name={isIncome ? "north-east" : "south-east"} size={18} color={isIncome ? "#72DDF7" : "#FF7A6B"} />
+        <MaterialIcons name={isIncome ? "north-east" : "south-east"} size={18} color={isIncome ? "#72B8FF" : "#FF89A8"} />
       </View>
       <View style={styles.movementDetails}>
         <Text style={[styles.movementTitle, { color: colors.text }]} numberOfLines={1}>{movement.description || movement.category}</Text>
         <Text style={[styles.movementSub, { color: colors.muted }]}>{movement.category} · {shortDate(movement.date)}</Text>
       </View>
-      <Text style={[styles.movementAmount, { color: isIncome ? "#72DDF7" : colors.text }]}>{isIncome ? "+" : "−"}{formatCurrency(movement.amount)}</Text>
+      <Text style={[styles.movementAmount, { color: isIncome ? "#72B8FF" : colors.text }]}>{isIncome ? "+" : "−"}{formatCurrency(movement.amount)}</Text>
     </Pressable>
   );
 }
 
 export function InsightCard({ title, body, tone }: { title: string; body: string; tone: "warning" | "positive" | "neutral" }) {
   const colors = useColors();
-  const color = tone === "warning" ? "#FF7A6B" : tone === "positive" ? "#B8F500" : "#72DDF7";
+  const color = tone === "warning" ? "#FF89A8" : tone === "positive" ? "#55DDD2" : "#72B8FF";
   const icon = tone === "warning" ? "trending-up" : tone === "positive" ? "check-circle" : "lightbulb";
   return (
     <View style={[styles.insight, { backgroundColor: `${color}12`, borderColor: `${color}55` }]}>

@@ -6,7 +6,7 @@ export type ColorScheme = "light" | "dark";
 
 export const ThemeColors = themeConfig.themeColors;
 
-type ThemeColorTokens = typeof ThemeColors;
+type ThemeColorTokens = Record<string, { light: string; dark: string }>;
 type ThemeColorName = keyof ThemeColorTokens;
 type SchemePalette = Record<ColorScheme, Record<ThemeColorName, string>>;
 type SchemePaletteItem = SchemePalette[ColorScheme];
@@ -36,6 +36,10 @@ type RuntimePalette = SchemePaletteItem & {
   tabIconDefault: string;
   tabIconSelected: string;
   border: string;
+  onPrimary: string;
+  income: string;
+  expense: string;
+  secondary: string;
 };
 
 function buildRuntimePalette(scheme: ColorScheme): RuntimePalette {
@@ -49,6 +53,10 @@ function buildRuntimePalette(scheme: ColorScheme): RuntimePalette {
     tabIconDefault: base.muted,
     tabIconSelected: base.primary,
     border: base.border,
+    onPrimary: base.onPrimary,
+    income: base.income,
+    expense: base.expense,
+    secondary: base.secondary,
   };
 }
 

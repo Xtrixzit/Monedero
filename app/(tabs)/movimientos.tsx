@@ -82,8 +82,8 @@ export default function MovementsScreen() {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.content}>
           <View style={styles.headerRow}>
-            <View><Text style={[styles.kicker, { color: "#B8F500" }]}>REGISTRO</Text><Text style={[styles.title, { color: colors.text }]}>Movimientos</Text></View>
-            <Pressable onPress={openNew} style={[styles.addButton, { backgroundColor: "#B8F500" }]}><MaterialIcons name="add" size={22} color="#0D1020" /><Text style={styles.addButtonText}>Añadir</Text></Pressable>
+            <View><Text style={[styles.kicker, { color: "#55DDD2" }]}>REGISTRO</Text><Text style={[styles.title, { color: colors.text }]}>Movimientos</Text></View>
+            <Pressable onPress={openNew} style={[styles.addButton, { backgroundColor: "#55DDD2" }]}><MaterialIcons name="add" size={22} color="#09151C" /><Text style={styles.addButtonText}>Añadir</Text></Pressable>
           </View>
           <View style={styles.monthLine}><MonthSwitcher month={month} onChange={(direction) => setMonth(shiftMonth(month, direction === "prev" ? -1 : 1))} /><Text style={[styles.monthHint, { color: colors.muted }]}>{monthLabel(month)}</Text></View>
 
@@ -91,17 +91,17 @@ export default function MovementsScreen() {
             <View style={[styles.filters, { backgroundColor: colors.surface, borderColor: colors.border }]}>
               {(["all", "expense", "income"] as const).map((item) => {
                 const active = filter === item;
-                return <Pressable key={item} onPress={() => setFilter(item)} style={[styles.filterChip, active && { backgroundColor: "#B8F500" }]}><Text style={[styles.filterText, { color: active ? "#0D1020" : colors.muted }]}>{item === "all" ? "Todos" : item === "expense" ? "Gastos" : "Ingresos"}</Text></Pressable>;
+                return <Pressable key={item} onPress={() => setFilter(item)} style={[styles.filterChip, active && { backgroundColor: "#55DDD2" }]}><Text style={[styles.filterText, { color: active ? "#09151C" : colors.muted }]}>{item === "all" ? "Todos" : item === "expense" ? "Gastos" : "Ingresos"}</Text></Pressable>;
               })}
             </View>
-            <Pressable onPress={() => setImportOpen(true)} hitSlop={8}><MaterialIcons name="upload-file" size={21} color="#72DDF7" /></Pressable>
-            <Pressable onPress={exportAll} hitSlop={8}><MaterialIcons name="download" size={21} color="#72DDF7" /></Pressable>
+            <Pressable onPress={() => setImportOpen(true)} hitSlop={8}><MaterialIcons name="upload-file" size={21} color="#72B8FF" /></Pressable>
+            <Pressable onPress={exportAll} hitSlop={8}><MaterialIcons name="download" size={21} color="#72B8FF" /></Pressable>
           </View>
           <View style={[styles.searchBox, { backgroundColor: colors.surface, borderColor: colors.border }]}><MaterialIcons name="search" size={19} color={colors.muted} /><TextInput value={search} onChangeText={setSearch} placeholder="Buscar por descripción o categoría" placeholderTextColor={colors.muted} style={[styles.searchInput, { color: colors.text }]} /></View>
 
           <Card style={styles.summaryCard}>
             <View><Text style={[styles.summaryLabel, { color: colors.muted }]}>TOTAL DEL FILTRO</Text><Text style={[styles.summaryAmount, { color: colors.text }]}>{formatCurrency(totals.income - totals.expense)}</Text></View>
-            <View style={styles.summaryRight}><Text style={[styles.summarySmall, { color: "#72DDF7" }]}>+{formatCurrency(totals.income)}</Text><Text style={[styles.summarySmall, { color: "#FF7A6B" }]}>−{formatCurrency(totals.expense)}</Text></View>
+            <View style={styles.summaryRight}><Text style={[styles.summarySmall, { color: "#72B8FF" }]}>+{formatCurrency(totals.income)}</Text><Text style={[styles.summarySmall, { color: "#FF89A8" }]}>−{formatCurrency(totals.expense)}</Text></View>
           </Card>
 
           <SectionTitle eyebrow={`${movements.length} registros`} title="Actividad" />
@@ -117,12 +117,12 @@ export default function MovementsScreen() {
 
       <Modal visible={importOpen} transparent animationType="slide" onRequestClose={() => setImportOpen(false)}>
         <View style={styles.modalBackdrop}><View style={[styles.modalSheet, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          <View style={styles.modalHeader}><View><Text style={[styles.modalEyebrow, { color: "#B8F500" }]}>IMPORTAR</Text><Text style={[styles.modalTitle, { color: colors.text }]}>Trae tus movimientos</Text></View><Pressable onPress={() => setImportOpen(false)}><MaterialIcons name="close" size={23} color={colors.muted} /></Pressable></View>
+          <View style={styles.modalHeader}><View><Text style={[styles.modalEyebrow, { color: "#55DDD2" }]}>IMPORTAR</Text><Text style={[styles.modalTitle, { color: colors.text }]}>Trae tus movimientos</Text></View><Pressable onPress={() => setImportOpen(false)}><MaterialIcons name="close" size={23} color={colors.muted} /></Pressable></View>
           <Text style={[styles.modalDescription, { color: colors.muted }]}>Usa columnas type, amount, category, description y date. La fecha debe tener formato YYYY-MM-DD.</Text>
-          {Platform.OS === "web" ? <Pressable onPress={chooseFile} style={[styles.fileButton, { borderColor: "#72DDF7" }]}><MaterialIcons name="attach-file" size={18} color="#72DDF7" /><Text style={[styles.fileButtonText, { color: "#72DDF7" }]}>Elegir archivo CSV</Text></Pressable> : null}
-          <TextInput value={csvText} onChangeText={(value) => { setCsvText(value); setPreview(null); }} multiline numberOfLines={6} placeholder="Pega aquí el contenido CSV…" placeholderTextColor={colors.muted} style={[styles.csvInput, { color: colors.text, borderColor: colors.border, backgroundColor: "#0D1020" }]} />
-          <Pressable onPress={previewImport} style={[styles.primaryButton, { backgroundColor: "#72DDF7" }]}><Text style={styles.primaryButtonText}>Validar y previsualizar</Text></Pressable>
-          {preview ? <View style={[styles.previewBox, { borderColor: preview.errors.length ? "#FF7A6B" : "#B8F500" }]}><Text style={[styles.previewTitle, { color: colors.text }]}>{preview.rows.length} de {preview.totalRows} filas listas</Text>{preview.errors.slice(0, 3).map((error) => <Text key={error} style={[styles.previewError, { color: "#FF7A6B" }]}>{error}</Text>)}{preview.rows.length ? <Pressable onPress={confirmImport} style={[styles.primaryButton, { backgroundColor: "#B8F500", marginTop: 10 }]}><Text style={styles.primaryButtonText}>Incorporar filas válidas</Text></Pressable> : null}</View> : null}
+          {Platform.OS === "web" ? <Pressable onPress={chooseFile} style={[styles.fileButton, { borderColor: "#72B8FF" }]}><MaterialIcons name="attach-file" size={18} color="#72B8FF" /><Text style={[styles.fileButtonText, { color: "#72B8FF" }]}>Elegir archivo CSV</Text></Pressable> : null}
+          <TextInput value={csvText} onChangeText={(value) => { setCsvText(value); setPreview(null); }} multiline numberOfLines={6} placeholder="Pega aquí el contenido CSV…" placeholderTextColor={colors.muted} style={[styles.csvInput, { color: colors.text, borderColor: colors.border, backgroundColor: "#09151C" }]} />
+          <Pressable onPress={previewImport} style={[styles.primaryButton, { backgroundColor: "#72B8FF" }]}><Text style={styles.primaryButtonText}>Validar y previsualizar</Text></Pressable>
+          {preview ? <View style={[styles.previewBox, { borderColor: preview.errors.length ? "#FF89A8" : "#55DDD2" }]}><Text style={[styles.previewTitle, { color: colors.text }]}>{preview.rows.length} de {preview.totalRows} filas listas</Text>{preview.errors.slice(0, 3).map((error) => <Text key={error} style={[styles.previewError, { color: "#FF89A8" }]}>{error}</Text>)}{preview.rows.length ? <Pressable onPress={confirmImport} style={[styles.primaryButton, { backgroundColor: "#55DDD2", marginTop: 10 }]}><Text style={styles.primaryButtonText}>Incorporar filas válidas</Text></Pressable> : null}</View> : null}
         </View></View>
       </Modal>
     </ScreenContainer>
@@ -146,14 +146,14 @@ function MovementModal({ visible, movement, onClose, onSave, onDelete }: { visib
     onSave({ type, amount: numericAmount, category, description: description.trim(), date });
   };
   return <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}><View style={styles.modalBackdrop}><View style={[styles.modalSheet, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-    <View style={styles.modalHeader}><View><Text style={[styles.modalEyebrow, { color: "#B8F500" }]}>{movement ? "EDITAR" : "NUEVO REGISTRO"}</Text><Text style={[styles.modalTitle, { color: colors.text }]}>{type === "expense" ? "¿En qué se fue?" : "¿Qué entró?"}</Text></View><Pressable onPress={onClose}><MaterialIcons name="close" size={23} color={colors.muted} /></Pressable></View>
-    <View style={styles.typeSwitch}><Pressable onPress={() => { setType("expense"); setCategory(EXPENSE_CATEGORIES[0]); }} style={[styles.typeOption, type === "expense" && { backgroundColor: "rgba(255,122,107,0.18)" }]}><Text style={[styles.typeText, { color: type === "expense" ? "#FF7A6B" : colors.muted }]}>Gasto</Text></Pressable><Pressable onPress={() => { setType("income"); setCategory(INCOME_CATEGORIES[0]); }} style={[styles.typeOption, type === "income" && { backgroundColor: "rgba(114,221,247,0.18)" }]}><Text style={[styles.typeText, { color: type === "income" ? "#72DDF7" : colors.muted }]}>Ingreso</Text></Pressable></View>
+    <View style={styles.modalHeader}><View><Text style={[styles.modalEyebrow, { color: "#55DDD2" }]}>{movement ? "EDITAR" : "NUEVO REGISTRO"}</Text><Text style={[styles.modalTitle, { color: colors.text }]}>{type === "expense" ? "¿En qué se fue?" : "¿Qué entró?"}</Text></View><Pressable onPress={onClose}><MaterialIcons name="close" size={23} color={colors.muted} /></Pressable></View>
+    <View style={styles.typeSwitch}><Pressable onPress={() => { setType("expense"); setCategory(EXPENSE_CATEGORIES[0]); }} style={[styles.typeOption, type === "expense" && { backgroundColor: "rgba(255,122,107,0.18)" }]}><Text style={[styles.typeText, { color: type === "expense" ? "#FF89A8" : colors.muted }]}>Gasto</Text></Pressable><Pressable onPress={() => { setType("income"); setCategory(INCOME_CATEGORIES[0]); }} style={[styles.typeOption, type === "income" && { backgroundColor: "rgba(114,221,247,0.18)" }]}><Text style={[styles.typeText, { color: type === "income" ? "#72B8FF" : colors.muted }]}>Ingreso</Text></Pressable></View>
     <Text style={[styles.inputLabel, { color: colors.muted }]}>IMPORTE</Text><TextInput value={amount} onChangeText={setAmount} keyboardType="decimal-pad" placeholder="$ 0" placeholderTextColor={colors.muted} style={[styles.amountInput, { color: colors.text, borderColor: colors.border }]} />
-    <Text style={[styles.inputLabel, { color: colors.muted }]}>CATEGORÍA</Text><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categoryScroll}>{categories.map((item) => <Pressable key={item} onPress={() => setCategory(item)} style={[styles.categoryChip, { borderColor: colors.border }, category === item && { backgroundColor: "#B8F500", borderColor: "#B8F500" }]}><Text style={[styles.categoryChipText, { color: category === item ? "#0D1020" : colors.muted }]}>{item}</Text></Pressable>)}</ScrollView>
+    <Text style={[styles.inputLabel, { color: colors.muted }]}>CATEGORÍA</Text><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categoryScroll}>{categories.map((item) => <Pressable key={item} onPress={() => setCategory(item)} style={[styles.categoryChip, { borderColor: colors.border }, category === item && { backgroundColor: "#55DDD2", borderColor: "#55DDD2" }]}><Text style={[styles.categoryChipText, { color: category === item ? "#09151C" : colors.muted }]}>{item}</Text></Pressable>)}</ScrollView>
     <Text style={[styles.inputLabel, { color: colors.muted }]}>DESCRIPCIÓN</Text><TextInput value={description} onChangeText={setDescription} placeholder="Ej. Cena del viernes" placeholderTextColor={colors.muted} style={[styles.textInput, { color: colors.text, borderColor: colors.border }]} />
     <Text style={[styles.inputLabel, { color: colors.muted }]}>FECHA</Text><TextInput value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" placeholderTextColor={colors.muted} style={[styles.textInput, { color: colors.text, borderColor: colors.border }]} />
-    <Pressable onPress={save} style={[styles.primaryButton, { backgroundColor: "#B8F500" }]}><Text style={styles.primaryButtonText}>{movement ? "Guardar cambios" : "Guardar movimiento"}</Text></Pressable>
-    {onDelete ? <Pressable onPress={onDelete} style={styles.deleteButton}><MaterialIcons name="delete-outline" size={17} color="#FF7A6B" /><Text style={styles.deleteText}>Eliminar movimiento</Text></Pressable> : null}
+    <Pressable onPress={save} style={[styles.primaryButton, { backgroundColor: "#55DDD2" }]}><Text style={styles.primaryButtonText}>{movement ? "Guardar cambios" : "Guardar movimiento"}</Text></Pressable>
+    {onDelete ? <Pressable onPress={onDelete} style={styles.deleteButton}><MaterialIcons name="delete-outline" size={17} color="#FF89A8" /><Text style={styles.deleteText}>Eliminar movimiento</Text></Pressable> : null}
   </View></View></Modal>;
 }
 
@@ -163,8 +163,8 @@ const styles = StyleSheet.create({
   headerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 17 },
   kicker: { fontSize: 10, fontWeight: "900", letterSpacing: 1.5, marginBottom: 5 },
   title: { fontSize: 29, fontWeight: "900", letterSpacing: -1 },
-  addButton: { flexDirection: "row", alignItems: "center", gap: 5, borderRadius: 13, paddingHorizontal: 12, paddingVertical: 10 },
-  addButtonText: { color: "#0D1020", fontSize: 13, fontWeight: "900" },
+  addButton: { flexDirection: "row", alignItems: "center", gap: 5, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 10 },
+  addButtonText: { color: "#09151C", fontSize: 13, fontWeight: "900" },
   monthLine: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 15 },
   monthHint: { fontSize: 11, fontWeight: "700" },
   toolbar: { flexDirection: "row", alignItems: "center", gap: 14, marginBottom: 14 },
@@ -198,11 +198,11 @@ const styles = StyleSheet.create({
   categoryScroll: { gap: 8, paddingBottom: 7 },
   categoryChip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
   categoryChipText: { fontSize: 11, fontWeight: "800" },
-  primaryButton: { alignItems: "center", justifyContent: "center", borderRadius: 14, paddingVertical: 13, marginTop: 7 },
-  primaryButtonText: { color: "#0D1020", fontSize: 13, fontWeight: "900" },
+  primaryButton: { alignItems: "center", justifyContent: "center", borderRadius: 999, paddingVertical: 13, marginTop: 7 },
+  primaryButtonText: { color: "#09151C", fontSize: 13, fontWeight: "900" },
   deleteButton: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 14 },
-  deleteText: { color: "#FF7A6B", fontSize: 12, fontWeight: "800" },
-  fileButton: { borderWidth: 1, borderRadius: 12, borderStyle: "dashed", flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 7, paddingVertical: 11, marginBottom: 10 },
+  deleteText: { color: "#FF89A8", fontSize: 12, fontWeight: "800" },
+  fileButton: { borderWidth: 1, borderRadius: 999, borderStyle: "dashed", flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 7, paddingVertical: 11, marginBottom: 10 },
   fileButtonText: { fontSize: 13, fontWeight: "800" },
   csvInput: { minHeight: 122, textAlignVertical: "top", borderWidth: 1, borderRadius: 13, padding: 12, fontSize: 12, marginBottom: 8 },
   previewBox: { borderWidth: 1, borderRadius: 13, padding: 12, marginTop: 12 },

@@ -35,4 +35,8 @@
 - [x] Las tarjetas aparecen con una animación spring breve y el estado “En control” usa un pulso sutil sin bloquear la navegación.
 - [x] La auditoría Expo Doctor pasa 21/21 comprobaciones después de alinear las dependencias del SDK 57.
 - [x] La configuración conserva el mismo identificador para iOS y Android, soporta iPad, mantiene Android `minSdk 24` y usa una sola base de código multiplataforma.
+- [x] La aplicación incorpora una pestaña Ajustes con perfil de cuenta local, correo opcional, privacidad, alertas y apariencia.
+- [x] El usuario puede activar un PIN local de 4 a 6 dígitos; en iOS/Android se guarda con SecureStore y la app muestra una pantalla de desbloqueo al volver a abrirse.
+- [x] La paleta global cambia a teal, índigo y rosa financiero, y los botones adoptan cápsulas translúcidas Liquid Glass con feedback de presión.
+- [x] Esta actualización queda identificada como versión `1.3.0` con `versionCode 4`.
 - [ ] Diseñar e implementar metas de ahorro, alertas locales, duplicación de movimientos y gastos recurrentes sin añadir pestañas innecesarias.
