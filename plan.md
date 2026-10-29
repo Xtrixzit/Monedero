@@ -19,6 +19,8 @@ Funciones candidatas para la siguiente iteración, priorizadas por utilidad: met
 
 La compatibilidad inicial se validará con el mismo código Expo para iOS y Android: safe areas, modales nativos, teclado decimal, Share/CSV, AsyncStorage, SecureStore, expo-blur y navegación por gestos. La cuenta será explícitamente local: perfil y PIN del dispositivo, sin fingir una sesión web ni subir datos financieros. La auditoría Expo Doctor debe permanecer en 21/21 comprobaciones; cualquier build nativo posterior usará el mismo bundle ID/package ya registrado.
 
+El modo claro usa texto foreground y muted de alto contraste, superficies casi opacas, bordes perceptibles y pistas semánticas para ingresos/gastos. Las barras, chips, selector Gasto/Ingreso, estado EN CONTROL y tarjetas Liquid Glass reciben sus colores desde el tema activo para evitar etiquetas perdidas sobre fondo blanco.
+
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño

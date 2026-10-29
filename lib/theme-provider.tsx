@@ -39,6 +39,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     "color-success": SchemeColors[colorScheme].success,
     "color-warning": SchemeColors[colorScheme].warning,
     "color-error": SchemeColors[colorScheme].error,
+    "color-onPrimary": SchemeColors[colorScheme].onPrimary,
+    "color-income": SchemeColors[colorScheme].income,
+    "color-expense": SchemeColors[colorScheme].expense,
+    "color-secondary": SchemeColors[colorScheme].secondary,
   }), [colorScheme]);
   const value = useMemo(() => ({ colorScheme, themePreference, setThemePreference, setColorScheme }), [colorScheme, themePreference, setThemePreference, setColorScheme]);
   return <ThemeContext.Provider value={value}><View style={[{ flex: 1 }, themeVariables]}>{children}</View></ThemeContext.Provider>;

@@ -39,4 +39,6 @@
 - [x] El usuario puede activar un PIN local de 4 a 6 dígitos; en iOS/Android se guarda con SecureStore y la app muestra una pantalla de desbloqueo al volver a abrirse.
 - [x] La paleta global cambia a teal, índigo y rosa financiero, y los botones adoptan cápsulas translúcidas Liquid Glass con feedback de presión.
 - [x] Esta actualización queda identificada como versión `1.3.0` con `versionCode 4`.
+- [x] El tema claro mantiene legibles las etiquetas y textos: superficies, bordes, barras, chips, estados y colores de ingresos/gastos se adaptan al tema activo.
+- [x] Las tarjetas y controles principales usan radios Liquid Glass consistentes, cápsulas para acciones y separaciones visibles sobre fondo blanco.
 - [ ] Diseñar e implementar metas de ahorro, alertas locales, duplicación de movimientos y gastos recurrentes sin añadir pestañas innecesarias.
