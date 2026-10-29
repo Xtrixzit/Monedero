@@ -33,3 +33,6 @@
 - [x] La interfaz usa superficies Liquid Glass translúcidas con bordes suaves, brillos y elevación compartida entre las tarjetas.
 - [x] El usuario puede elegir tema Automático, Claro con fondo blanco u Oscuro con fondo negro; la preferencia se conserva localmente.
 - [x] Las tarjetas aparecen con una animación spring breve y el estado “En control” usa un pulso sutil sin bloquear la navegación.
+- [x] La auditoría Expo Doctor pasa 21/21 comprobaciones después de alinear las dependencias del SDK 57.
+- [x] La configuración conserva el mismo identificador para iOS y Android, soporta iPad, mantiene Android `minSdk 24` y usa una sola base de código multiplataforma.
+- [ ] Diseñar e implementar metas de ahorro, alertas locales, duplicación de movimientos y gastos recurrentes sin añadir pestañas innecesarias.

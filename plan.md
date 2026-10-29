@@ -6,6 +6,18 @@ Aplicación móvil de presupuesto personal para registrar ingresos y gastos con 
 
 Cada instalación comienza con movimientos y presupuestos en cero. En el primer uso se muestra un tutorial breve de tres pasos que explica cómo registrar movimientos, importar CSV y fijar límites; el usuario puede saltarlo y la app recuerda localmente que ya fue visto.
 
+## Próxima evolución de navegación
+
+La navegación seguirá siendo de tres pestañas para no dispersar la atención:
+
+- **Resumen**: panel ejecutivo, alertas inteligentes y acceso rápido a cambiar tema.
+- **Movimientos**: registro, búsqueda, filtros, CSV y futuras acciones rápidas.
+- **Presupuestos**: límites, progreso, metas y alertas de categorías.
+
+Funciones candidatas para la siguiente iteración, priorizadas por utilidad: metas de ahorro con progreso visual; alertas locales cuando una categoría alcance 80 % o supere su límite; duplicar un movimiento frecuente; gastos recurrentes; y un centro de “insights” que explique variaciones mes a mes. No se añadirá una cuarta pestaña hasta que una función necesite un espacio propio; metas y alertas pueden entrar primero como módulos dentro de Resumen para conservar una navegación clara.
+
+La compatibilidad inicial se validará con el mismo código Expo para iOS y Android: safe areas, modales nativos, teclado decimal, Share/CSV, AsyncStorage, expo-blur y navegación por gestos. La auditoría Expo Doctor debe permanecer en 21/21 comprobaciones; cualquier build nativo posterior usará el mismo bundle ID/package ya registrado.
+
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño
