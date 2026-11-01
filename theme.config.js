@@ -1,18 +1,18 @@
 /** @type {const} */
 const themeColors = {
-  primary: { light: '#087F83', dark: '#55DDD2' },
-  onPrimary: { light: '#FFFFFF', dark: '#061419' },
-  background: { light: '#F3F7FA', dark: '#09151C' },
-  surface: { light: 'rgba(255,255,255,0.94)', dark: 'rgba(19,38,48,0.78)' },
-  foreground: { light: '#14232C', dark: '#F4FBFC' },
-  muted: { light: '#526672', dark: '#A6BBC1' },
-  border: { light: 'rgba(38,78,91,0.28)', dark: 'rgba(165,220,224,0.18)' },
-  success: { light: '#087F83', dark: '#55DDD2' },
-  warning: { light: '#C9821A', dark: '#FFC857' },
-  error: { light: '#C84E73', dark: '#FF89A8' },
-  income: { light: '#367FC7', dark: '#72B8FF' },
-  expense: { light: '#C84E73', dark: '#FF89A8' },
-  secondary: { light: '#665AC8', dark: '#A196FF' },
+  primary: { light: '#087F83', dark: '#6FFFE9' },
+  onPrimary: { light: '#FFFFFF', dark: '#001411' },
+  background: { light: '#FFFFFF', dark: '#000000' },
+  surface: { light: 'rgba(255,255,255,0.82)', dark: 'rgba(255,255,255,0.075)' },
+  foreground: { light: '#101828', dark: '#F8FFFE' },
+  muted: { light: '#586174', dark: '#A8B8C4' },
+  border: { light: 'rgba(16,24,40,0.14)', dark: 'rgba(255,255,255,0.16)' },
+  success: { light: '#087F83', dark: '#6FFFE9' },
+  warning: { light: '#A96500', dark: '#FFD166' },
+  error: { light: '#B9385B', dark: '#FF7F9F' },
+  income: { light: '#2563B8', dark: '#75B8FF' },
+  expense: { light: '#B9385B', dark: '#FF7F9F' },
+  secondary: { light: '#5B50C8', dark: '#A99CFF' },
 };
 
 module.exports = { themeColors };

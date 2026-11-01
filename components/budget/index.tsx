@@ -136,10 +136,10 @@ export function InsightCard({ title, body, tone }: { title: string; body: string
   const color = tone === "warning" ? colors.expense : tone === "positive" ? colors.primary : colors.income;
   const icon = tone === "warning" ? "trending-up" : tone === "positive" ? "check-circle" : "lightbulb";
   return (
-    <View style={[styles.insight, { backgroundColor: `${color}12`, borderColor: `${color}55` }]}>
+    <GlassSurface intensity="soft" style={[styles.insight, { borderColor: `${color}55` }]}>
       <View style={[styles.insightIcon, { backgroundColor: `${color}22` }]}><MaterialIcons name={icon} size={18} color={color} /></View>
       <View style={{ flex: 1 }}><Text style={[styles.insightTitle, { color: colors.text }]}>{title}</Text><Text style={[styles.insightBody, { color: colors.muted }]}>{body}</Text></View>
-    </View>
+    </GlassSurface>
   );
 }
 
