@@ -42,3 +42,12 @@
 - [x] El tema claro mantiene legibles las etiquetas y textos: superficies, bordes, barras, chips, estados y colores de ingresos/gastos se adaptan al tema activo.
 - [x] Las tarjetas y controles principales usan radios Liquid Glass consistentes, cápsulas para acciones y separaciones visibles sobre fondo blanco.
 - [ ] Diseñar e implementar metas de ahorro, alertas locales, duplicación de movimientos y gastos recurrentes sin añadir pestañas innecesarias.
+
+## Preparación para Google Play
+- [ ] Publicar una política de privacidad HTTPS y enlazarla desde Ajustes y la ficha de Play Store.
+- [ ] Añadir un flujo explícito para borrar todos los datos locales, incluyendo movimientos, presupuestos, perfil, PIN, preferencias y tutorial.
+- [ ] Completar Data safety con la compilación final y revisar bibliotecas de terceros.
+- [ ] Generar y verificar un AAB firmado desde el Dashboard; confirmar target Android 16 / API 36 o superior.
+- [ ] Preparar ficha de tienda, capturas, soporte, clasificación de contenido y declaración de que no es una entidad bancaria.
+- [ ] Ejecutar prueba cerrada con 12 testers durante 14 días si la cuenta personal está sujeta a ese requisito.
+- [ ] Mantener fuera del primer lanzamiento permisos de micrófono, multimedia y notificaciones hasta que exista una función real que los necesite.
