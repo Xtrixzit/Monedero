@@ -41,6 +41,8 @@
 - [x] Esta actualización queda identificada como versión `1.3.0` con `versionCode 4`.
 - [x] El tema claro mantiene legibles las etiquetas y textos: superficies, bordes, barras, chips, estados y colores de ingresos/gastos se adaptan al tema activo.
 - [x] Las tarjetas y controles principales usan radios Liquid Glass consistentes, cápsulas para acciones y separaciones visibles sobre fondo blanco.
+- [x] Las superficies Liquid Glass mantienen un brillo ambiental animado en bucle durante el uso, además de su animación spring de entrada.
+- [x] El tema Claro usa fondo AMOLED blanco puro y el tema Oscuro usa negro AMOLED puro; splash, Web y pantallas de bloqueo respetan la misma base.
 - [ ] Diseñar e implementar metas de ahorro, alertas locales, duplicación de movimientos y gastos recurrentes sin añadir pestañas innecesarias.
 
 ## Preparación para Google Play

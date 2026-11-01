@@ -21,6 +21,8 @@ La compatibilidad inicial se validará con el mismo código Expo para iOS y Andr
 
 El modo claro usa texto foreground y muted de alto contraste, superficies casi opacas, bordes perceptibles y pistas semánticas para ingresos/gastos. Las barras, chips, selector Gasto/Ingreso, estado EN CONTROL y tarjetas Liquid Glass reciben sus colores desde el tema activo para evitar etiquetas perdidas sobre fondo blanco.
 
+La experiencia visual usa fondos AMOLED puros —blanco #FFFFFF para Claro y negro #000000 para Oscuro— y una animación ambiental continua en las superficies Liquid Glass. Cada tarjeta conserva su entrada spring y mantiene un brillo diagonal de baja intensidad que recorre el recuadro en bucle, sin bloquear gestos ni navegación.
+
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño
