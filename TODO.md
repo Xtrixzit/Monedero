@@ -46,7 +46,11 @@
 - [x] La interfaz incorpora identidad grafiti financiera: símbolo vectorial de alcancía, salpicaduras, marcadores urbanos y paleta lima/teal, coral, violeta y azul eléctrico.
 - [x] El logo grafiti aparece en el encabezado, tutorial, pantalla de bloqueo y Ajustes; las tarjetas mantienen botones y superficies translúcidas Liquid Glass.
 - [x] La actualización grafiti queda identificada como versión `1.4.0` con `versionCode 5`.
-- [ ] Diseñar e implementar metas de ahorro, alertas locales, duplicación de movimientos y gastos recurrentes sin añadir pestañas innecesarias.
+- [x] Las metas de ahorro viven en el Resumen con alta rápida, progreso, monto objetivo y aportes tocando cada tarjeta; no añaden una pestaña nueva.
+- [x] Los movimientos se pueden duplicar desde el historial, creando una copia con fecha actual y descripción identificable.
+- [x] Movimientos incluye plantillas de gastos recurrentes con importe, categoría y día mensual, además de una acción Registrar para convertirlas en un gasto.
+- [x] Ajustes permite activar alertas locales con permiso explícito; la app notifica cuando una categoría cruza su presupuesto y mantiene la opción desactivable.
+- [x] Esta actualización queda identificada como versión `1.5.0` con `versionCode 6`.
 
 ## Preparación para Google Play
 - [ ] Publicar una política de privacidad HTTPS y enlazarla desde Ajustes y la ficha de Play Store.

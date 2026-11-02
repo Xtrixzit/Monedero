@@ -8,6 +8,7 @@ import { ThemePicker } from "@/components/theme-picker";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
 import { BrandMark } from "@/components/brand-mark";
+import { SavingsGoals } from "@/components/savings-goals";
 import { formatCurrency, getCategoryRows, getInsight, getMonthMovements, getSummary, getTrend, monthKey, shiftMonth, useBudget } from "@/lib/budget-store";
 
 export default function HomeScreen() {
@@ -73,6 +74,8 @@ export default function HomeScreen() {
           </Card>
 
           <InsightCard title={insight.title} body={insight.body} tone={insight.tone} />
+
+          <SavingsGoals />
 
           <SectionTitle eyebrow="Ritmo mensual" title="Gasto por categoría" action="Editar límites" onAction={() => router.push("/presupuestos")} />
           <Card>

@@ -18,10 +18,29 @@ export type BudgetLimit = {
   limit: number;
 };
 
+export type SavingsGoal = {
+  id: string;
+  name: string;
+  target: number;
+  saved: number;
+  color: string;
+};
+
+export type RecurringExpense = {
+  id: string;
+  amount: number;
+  category: string;
+  description: string;
+  dayOfMonth: number;
+  active: boolean;
+};
+
 export type BudgetData = {
-  version: 1;
+  version: 2;
   movements: BudgetMovement[];
   budgets: BudgetLimit[];
+  goals: SavingsGoal[];
+  recurring: RecurringExpense[];
 };
 
 export type CategoryRow = {
@@ -112,7 +131,7 @@ function id(prefix: string) {
 }
 
 export function createSeedData(): BudgetData {
-  return { version: 1, movements: [], budgets: [] };
+  return { version: 2, movements: [], budgets: [], goals: [], recurring: [] };
 }
 
 function normalizeData(raw: unknown): BudgetData | null {
@@ -131,7 +150,17 @@ function normalizeData(raw: unknown): BudgetData | null {
     const budget = item as BudgetLimit;
     return Boolean(isValidMonthKey(budget.month) && budget.category?.trim()) && Number.isFinite(Number(budget.limit)) && Number(budget.limit) >= 0;
   }).map((item) => ({ ...item, category: item.category.trim(), limit: Number(item.limit) }));
-  return { version: 1, movements, budgets };
+  const goals = (Array.isArray(candidate.goals) ? candidate.goals : []).filter((item): item is SavingsGoal => {
+    if (!item || typeof item !== "object") return false;
+    const goal = item as SavingsGoal;
+    return Boolean(goal.id && goal.name?.trim()) && Number(goal.target) > 0 && Number(goal.saved) >= 0;
+  }).map((item) => ({ ...item, name: item.name.trim(), target: Number(item.target), saved: Number(item.saved), color: item.color || "#7CFFCB" }));
+  const recurring = (Array.isArray(candidate.recurring) ? candidate.recurring : []).filter((item): item is RecurringExpense => {
+    if (!item || typeof item !== "object") return false;
+    const expense = item as RecurringExpense;
+    return Boolean(expense.id && expense.category?.trim() && expense.description?.trim()) && Number(expense.amount) > 0 && Number.isInteger(Number(expense.dayOfMonth)) && Number(expense.dayOfMonth) >= 1 && Number(expense.dayOfMonth) <= 28;
+  }).map((item) => ({ ...item, amount: Number(item.amount), category: item.category.trim(), description: item.description.trim(), dayOfMonth: Number(item.dayOfMonth), active: item.active !== false }));
+  return { version: 2, movements, budgets, goals, recurring };
 }
 
 export function getMonthMovements(data: BudgetData, month: string) {
@@ -304,6 +333,13 @@ type BudgetContextValue = {
   deleteMovement: (id: string) => void;
   upsertBudget: (budget: BudgetLimit) => void;
   importMovements: (rows: BudgetMovement[]) => void;
+  addGoal: (goal: Omit<SavingsGoal, "id">) => void;
+  updateGoal: (goal: SavingsGoal) => void;
+  deleteGoal: (id: string) => void;
+  addRecurring: (expense: Omit<RecurringExpense, "id">) => void;
+  updateRecurring: (expense: RecurringExpense) => void;
+  deleteRecurring: (id: string) => void;
+  duplicateMovement: (movement: BudgetMovement) => void;
 };
 
 const BudgetContext = createContext<BudgetContextValue | null>(null);
@@ -341,6 +377,13 @@ export function BudgetProvider({ children }: { children: React.ReactNode }) {
       budgets: [...current.budgets.filter((item) => !(item.month === budget.month && item.category === budget.category)), budget],
     })),
     importMovements: (rows) => setData((current) => ({ ...current, movements: [...rows, ...current.movements] })),
+    addGoal: (goal) => setData((current) => ({ ...current, goals: [...current.goals, { ...goal, id: id("goal") }] })),
+    updateGoal: (goal) => setData((current) => ({ ...current, goals: current.goals.map((item) => item.id === goal.id ? goal : item) })),
+    deleteGoal: (goalId) => setData((current) => ({ ...current, goals: current.goals.filter((item) => item.id !== goalId) })),
+    addRecurring: (expense) => setData((current) => ({ ...current, recurring: [...current.recurring, { ...expense, id: id("recurring") }] })),
+    updateRecurring: (expense) => setData((current) => ({ ...current, recurring: current.recurring.map((item) => item.id === expense.id ? expense : item) })),
+    deleteRecurring: (expenseId) => setData((current) => ({ ...current, recurring: current.recurring.filter((item) => item.id !== expenseId) })),
+    duplicateMovement: (movement) => setData((current) => ({ ...current, movements: [{ ...movement, id: id("movement"), description: `${movement.description} · copia`, date: new Date().toISOString().slice(0, 10) }, ...current.movements] })),
   }), [data, isHydrated]);
 
   return <BudgetContext.Provider value={value}>{children}</BudgetContext.Provider>;

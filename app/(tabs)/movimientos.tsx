@@ -6,7 +6,8 @@ import { Alert, Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Text,
 import { Card, MonthSwitcher, MovementRow, SectionTitle } from "@/components/budget";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
-import { EXPENSE_CATEGORIES, exportBudgetsCsv, exportMovementsCsv, formatCurrency, getMonthMovements, INCOME_CATEGORIES, isValidIsoDate, monthKey, monthLabel, shiftMonth, type BudgetMovement, type MovementType, useBudget, validateMovementCsv, type CsvImportResult } from "@/lib/budget-store";
+import { EXPENSE_CATEGORIES, exportBudgetsCsv, exportMovementsCsv, formatCurrency, getMonthMovements, INCOME_CATEGORIES, isValidIsoDate, monthKey, monthLabel, shiftMonth, type BudgetMovement, type MovementType, useBudget, validateMovementCsv, type CsvImportResult, type RecurringExpense } from "@/lib/budget-store";
+import { notifyIfOverBudget } from "@/lib/local-alerts";
 
 function downloadCsv(filename: string, text: string) {
   if (Platform.OS === "web") {
@@ -25,7 +26,8 @@ function downloadCsv(filename: string, text: string) {
 export default function MovementsScreen() {
   const colors = useColors();
   const params = useLocalSearchParams<{ new?: string }>();
-  const { data, addMovement, updateMovement, deleteMovement, importMovements } = useBudget();
+  const { data, addMovement, updateMovement, deleteMovement, importMovements, duplicateMovement, addRecurring, deleteRecurring } = useBudget();
+  const recurring = data.recurring;
   const [month, setMonth] = useState(monthKey());
   const [filter, setFilter] = useState<"all" | MovementType>("all");
   const [search, setSearch] = useState("");
@@ -35,6 +37,7 @@ export default function MovementsScreen() {
   const [importOpen, setImportOpen] = useState(false);
   const [csvText, setCsvText] = useState("");
   const [preview, setPreview] = useState<CsvImportResult | null>(null);
+  const [recurringOpen, setRecurringOpen] = useState(false);
 
   const movements = useMemo(() => getMonthMovements(data, month)
     .filter((movement) => filter === "all" || movement.type === filter)
@@ -76,6 +79,15 @@ export default function MovementsScreen() {
     };
     input.click();
   };
+  const saveMovement = (movement: Omit<BudgetMovement, "id">) => {
+    if (editing) updateMovement({ ...movement, id: editing.id }); else addMovement(movement);
+    if (movement.type === "expense") {
+      const existing = getMonthMovements(data, monthKey(movement.date)).filter((item) => item.type === "expense" && item.category === movement.category && item.id !== editing?.id).reduce((total, item) => total + item.amount, 0);
+      const limit = data.budgets.find((item) => item.month === monthKey(movement.date) && item.category === movement.category)?.limit ?? 0;
+      notifyIfOverBudget(movement.category, existing + movement.amount, limit);
+    }
+    setFormOpen(false);
+  };
 
   return (
     <ScreenContainer containerClassName="bg-background" safeAreaClassName="bg-background">
@@ -106,14 +118,17 @@ export default function MovementsScreen() {
 
           <SectionTitle eyebrow={`${movements.length} registros`} title="Actividad" />
           <Card style={styles.listCard}>
-            {movements.map((movement) => <MovementRow key={movement.id} movement={movement} onPress={() => openEdit(movement)} />)}
+            {movements.map((movement) => <View key={movement.id} style={styles.movementItem}><MovementRow movement={movement} onPress={() => openEdit(movement)} /><Pressable onPress={() => duplicateMovement(movement)} style={styles.duplicateButton}><MaterialIcons name="content-copy" size={14} color={colors.income} /><Text style={[styles.duplicateText, { color: colors.income }]}>Duplicar</Text></Pressable></View>)}
             {!movements.length ? <View style={styles.empty}><MaterialIcons name="inbox" size={30} color={colors.muted} /><Text style={[styles.emptyTitle, { color: colors.text }]}>Nada por aquí todavía</Text><Text style={[styles.emptyText, { color: colors.muted }]}>Añade un ingreso o gasto para empezar a ver tu ritmo.</Text></View> : null}
           </Card>
           <Text style={[styles.tapHint, { color: colors.muted }]}>Toca un registro para editarlo o eliminarlo.</Text>
+          <View style={styles.recurringHeader}><SectionTitle eyebrow={`${recurring.length} plantillas`} title="Gastos recurrentes" /><Pressable onPress={() => setRecurringOpen(true)} style={[styles.recurringAdd, { backgroundColor: colors.secondary }]}><MaterialIcons name="add" size={16} color={colors.onPrimary} /><Text style={[styles.recurringAddText, { color: colors.onPrimary }]}>Añadir</Text></Pressable></View>
+          <Card style={styles.listCard}>{recurring.length ? recurring.map((expense) => <View key={expense.id} style={styles.recurringRow}><View style={[styles.recurringIcon, { backgroundColor: `${colors.secondary}22` }]}><MaterialIcons name="autorenew" size={18} color={colors.secondary} /></View><View style={styles.recurringCopy}><Text style={[styles.recurringTitle, { color: colors.text }]}>{expense.description}</Text><Text style={[styles.recurringMeta, { color: colors.muted }]}>{formatCurrency(expense.amount)} · día {expense.dayOfMonth} · {expense.category}</Text></View><Pressable onPress={() => addMovement({ type: "expense", amount: expense.amount, category: expense.category, description: expense.description, date: new Date().toISOString().slice(0, 10) })} style={styles.registerButton}><MaterialIcons name="add" size={14} color={colors.primary} /><Text style={[styles.registerText, { color: colors.primary }]}>Registrar</Text></Pressable><Pressable onPress={() => deleteRecurring(expense.id)} hitSlop={10}><MaterialIcons name="delete-outline" size={19} color={colors.expense} /></Pressable></View>) : <Text style={[styles.emptyText, { color: colors.muted }]}>Guarda renta, suscripciones o servicios para registrarlos más rápido cada mes.</Text>}</Card>
         </View>
       </ScrollView>
 
-      <MovementModal key={`${editing?.id ?? "new"}-${formVersion}`} visible={formOpen} movement={editing} onClose={() => setFormOpen(false)} onSave={(movement) => { if (editing) updateMovement({ ...movement, id: editing.id }); else addMovement(movement); setFormOpen(false); }} onDelete={editing ? () => { remove(editing); setFormOpen(false); } : undefined} />
+      <MovementModal key={`${editing?.id ?? "new"}-${formVersion}`} visible={formOpen} movement={editing} onClose={() => setFormOpen(false)} onSave={saveMovement} onDelete={editing ? () => { remove(editing); setFormOpen(false); } : undefined} />
+      <RecurringModal visible={recurringOpen} onClose={() => setRecurringOpen(false)} onSave={(expense) => { addRecurring(expense); setRecurringOpen(false); }} />
 
       <Modal visible={importOpen} transparent animationType="slide" onRequestClose={() => setImportOpen(false)}>
         <View style={styles.modalBackdrop}><View style={[styles.modalSheet, { backgroundColor: colors.surface, borderColor: colors.border }]}>
@@ -157,6 +172,16 @@ function MovementModal({ visible, movement, onClose, onSave, onDelete }: { visib
   </View></View></Modal>;
 }
 
+function RecurringModal({ visible, onClose, onSave }: { visible: boolean; onClose: () => void; onSave: (expense: Omit<RecurringExpense, "id">) => void }) {
+  const colors = useColors();
+  const [amount, setAmount] = useState("");
+  const [description, setDescription] = useState("");
+  const [category, setCategory] = useState(EXPENSE_CATEGORIES[0]);
+  const [dayOfMonth, setDayOfMonth] = useState("1");
+  const save = () => { const numericAmount = Number(amount.replace(",", ".")); const day = Number(dayOfMonth); if (!description.trim() || !Number.isFinite(numericAmount) || numericAmount <= 0 || !Number.isInteger(day) || day < 1 || day > 28) { Alert.alert("Revisa los datos", "Usa un importe, descripción y día del 1 al 28."); return; } onSave({ amount: numericAmount, description: description.trim(), category, dayOfMonth: day, active: true }); setAmount(""); setDescription(""); setDayOfMonth("1"); };
+  return <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}><View style={styles.modalBackdrop}><View style={[styles.modalSheet, { backgroundColor: colors.surface, borderColor: colors.border }]}><View style={styles.modalHeader}><View><Text style={[styles.modalEyebrow, { color: colors.secondary }]}>PLANTILLA MENSUAL</Text><Text style={[styles.modalTitle, { color: colors.text }]}>Un gasto que se repite</Text></View><Pressable onPress={onClose}><MaterialIcons name="close" size={23} color={colors.muted} /></Pressable></View><TextInput value={description} onChangeText={setDescription} placeholder="Ej. Netflix, renta o internet" placeholderTextColor={colors.muted} style={[styles.textInput, { color: colors.text, borderColor: colors.border }]} /><TextInput value={amount} onChangeText={setAmount} keyboardType="decimal-pad" placeholder="Importe mensual · $0" placeholderTextColor={colors.muted} style={[styles.textInput, { color: colors.text, borderColor: colors.border }]} /><View style={styles.recurringInputs}><TextInput value={dayOfMonth} onChangeText={setDayOfMonth} keyboardType="number-pad" placeholder="Día" placeholderTextColor={colors.muted} style={[styles.dayInput, { color: colors.text, borderColor: colors.border }]} /><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categoryScroll}>{EXPENSE_CATEGORIES.slice(0, 5).map((item) => <Pressable key={item} onPress={() => setCategory(item)} style={[styles.categoryChip, { borderColor: colors.border }, category === item && { backgroundColor: colors.secondary, borderColor: colors.secondary }]}><Text style={[styles.categoryChipText, { color: category === item ? colors.onPrimary : colors.muted }]}>{item}</Text></Pressable>)}</ScrollView></View><Pressable onPress={save} style={[styles.primaryButton, { backgroundColor: colors.secondary }]}><Text style={styles.primaryButtonText}>Guardar recurrente</Text></Pressable></View></View></Modal>;
+}
+
 const styles = StyleSheet.create({
   scrollContent: { paddingBottom: 28 },
   content: { width: "100%", maxWidth: 620, alignSelf: "center", paddingHorizontal: 18, paddingTop: 12 },
@@ -177,6 +202,21 @@ const styles = StyleSheet.create({
   summaryRight: { alignItems: "flex-end", gap: 5 },
   summarySmall: { fontSize: 12, fontWeight: "800" },
   listCard: { paddingTop: 5, paddingBottom: 6 },
+  movementItem: { borderBottomWidth: 0, paddingBottom: 3 },
+  duplicateButton: { alignSelf: "flex-end", flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 4, paddingHorizontal: 5 },
+  duplicateText: { fontSize: 10, fontWeight: "800" },
+  recurringHeader: { flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: 22 },
+  recurringAdd: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 10 },
+  recurringAddText: { fontSize: 11, fontWeight: "900" },
+  recurringRow: { minHeight: 62, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 5 },
+  recurringIcon: { width: 36, height: 36, borderRadius: 13, alignItems: "center", justifyContent: "center" },
+  recurringCopy: { flex: 1 },
+  recurringTitle: { fontSize: 13, fontWeight: "800" },
+  recurringMeta: { fontSize: 10, marginTop: 3 },
+  registerButton: { flexDirection: "row", alignItems: "center", gap: 2, paddingVertical: 5, paddingHorizontal: 4 },
+  registerText: { fontSize: 10, fontWeight: "900" },
+  recurringInputs: { flexDirection: "row", alignItems: "center", gap: 8 },
+  dayInput: { width: 58, height: 45, borderWidth: 1, borderRadius: 13, paddingHorizontal: 12, fontSize: 14, textAlign: "center" },
   empty: { alignItems: "center", paddingVertical: 30, paddingHorizontal: 20 },
   emptyTitle: { fontSize: 15, fontWeight: "800", marginTop: 9 },
   emptyText: { textAlign: "center", fontSize: 12, lineHeight: 18, marginTop: 5 },

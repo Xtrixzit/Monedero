@@ -25,6 +25,8 @@ La experiencia visual usa fondos AMOLED puros —blanco #FFFFFF para Claro y neg
 
 La identidad evolucionó hacia un grafiti financiero: símbolo de alcancía con salpicaduras y moneda, acentos lima/teal, coral, violeta y azul eléctrico, marcadores verticales en encabezados y una voz de marca más urbana (“Dinero con actitud”). Los botones siguen siendo cápsulas translúcidas y las tarjetas conservan el lenguaje Liquid Glass para equilibrar energía callejera y confianza financiera.
 
+Las funciones de expansión permanecen dentro de las pestañas existentes: el Resumen contiene metas de ahorro con aportes; Movimientos ofrece duplicado y plantillas recurrentes con registro directo; Ajustes controla las alertas locales. El modelo local migra de forma tolerante a la versión 2 y conserva los datos existentes.
+
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño
