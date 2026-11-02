@@ -7,6 +7,7 @@ import { Card, BudgetBar, InsightCard, Metric, MonthSwitcher, MovementRow, Secti
 import { ThemePicker } from "@/components/theme-picker";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
+import { BrandMark } from "@/components/brand-mark";
 import { formatCurrency, getCategoryRows, getInsight, getMonthMovements, getSummary, getTrend, monthKey, shiftMonth, useBudget } from "@/lib/budget-store";
 
 export default function HomeScreen() {
@@ -36,9 +37,12 @@ export default function HomeScreen() {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.content}>
           <View style={styles.topLine}>
-            <View>
+            <View style={styles.brandBlock}>
+              <View style={[styles.brandBadge, { backgroundColor: colors.surface, borderColor: colors.border }]}><BrandMark size={34} color={colors.primary} ink={colors.text} /></View>
+              <View>
               <Text style={[styles.kicker, { color: colors.primary }]}>ALCANCÍA MÓVIL</Text>
-              <Text style={[styles.greeting, { color: colors.text }]}>Tu dinero, en claro.</Text>
+              <Text style={[styles.greeting, { color: colors.text }]}>Dinero con actitud.</Text>
+              </View>
             </View>
             <View style={styles.actions}>
               <ThemePicker />
@@ -96,6 +100,8 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  brandBlock: { flexDirection: "row", alignItems: "center", gap: 10 },
+  brandBadge: { width: 44, height: 44, borderRadius: 16, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   scrollContent: { paddingBottom: 26 },
   content: { width: "100%", maxWidth: 620, alignSelf: "center", paddingHorizontal: 18, paddingTop: 12 },
   topLine: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 14 },

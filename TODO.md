@@ -43,6 +43,9 @@
 - [x] Las tarjetas y controles principales usan radios Liquid Glass consistentes, cápsulas para acciones y separaciones visibles sobre fondo blanco.
 - [x] Las superficies Liquid Glass mantienen un brillo ambiental animado en bucle durante el uso, además de su animación spring de entrada.
 - [x] El tema Claro usa fondo AMOLED blanco puro y el tema Oscuro usa negro AMOLED puro; splash, Web y pantallas de bloqueo respetan la misma base.
+- [x] La interfaz incorpora identidad grafiti financiera: símbolo vectorial de alcancía, salpicaduras, marcadores urbanos y paleta lima/teal, coral, violeta y azul eléctrico.
+- [x] El logo grafiti aparece en el encabezado, tutorial, pantalla de bloqueo y Ajustes; las tarjetas mantienen botones y superficies translúcidas Liquid Glass.
+- [x] La actualización grafiti queda identificada como versión `1.4.0` con `versionCode 5`.
 - [ ] Diseñar e implementar metas de ahorro, alertas locales, duplicación de movimientos y gastos recurrentes sin añadir pestañas innecesarias.
 
 ## Preparación para Google Play

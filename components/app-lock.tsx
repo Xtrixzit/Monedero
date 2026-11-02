@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { useAccount } from "@/lib/account-store";
 import { useColors } from "@/hooks/use-colors";
+import { BrandMark } from "@/components/brand-mark";
 
 export function AppLock() {
   const colors = useColors();
@@ -13,7 +14,7 @@ export function AppLock() {
   if (!ready || !hasPin || isUnlocked) return null;
   const submit = async () => { const ok = await unlock(pin); if (!ok) { setError(true); setPin(""); } };
   return <View style={[styles.overlay, { backgroundColor: colors.background }]}>
-    <View style={[styles.logo, { backgroundColor: colors.primary }]}><MaterialIcons name="lock" size={28} color={colors.onPrimary} /></View>
+    <View style={[styles.logo, { backgroundColor: colors.surface, borderColor: colors.primary, borderWidth: 1 }]}><BrandMark size={48} color={colors.primary} ink={colors.text} /></View>
     <Text style={[styles.kicker, { color: colors.primary }]}>ALCANCÍA MÓVIL</Text>
     <Text style={[styles.title, { color: colors.text }]}>Tu dinero está protegido</Text>
     <Text style={[styles.subtitle, { color: colors.muted }]}>Introduce tu PIN para continuar{profile?.name ? `, ${profile.name}` : ""}.</Text>

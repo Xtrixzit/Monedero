@@ -23,6 +23,8 @@ El modo claro usa texto foreground y muted de alto contraste, superficies casi o
 
 La experiencia visual usa fondos AMOLED puros —blanco #FFFFFF para Claro y negro #000000 para Oscuro— y una animación ambiental continua en las superficies Liquid Glass. Cada tarjeta conserva su entrada spring y mantiene un brillo diagonal de baja intensidad que recorre el recuadro en bucle, sin bloquear gestos ni navegación.
 
+La identidad evolucionó hacia un grafiti financiero: símbolo de alcancía con salpicaduras y moneda, acentos lima/teal, coral, violeta y azul eléctrico, marcadores verticales en encabezados y una voz de marca más urbana (“Dinero con actitud”). Los botones siguen siendo cápsulas translúcidas y las tarjetas conservan el lenguaje Liquid Glass para equilibrar energía callejera y confianza financiera.
+
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño

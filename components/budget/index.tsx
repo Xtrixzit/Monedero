@@ -20,6 +20,7 @@ export function SectionTitle({ eyebrow, title, action, onAction }: { eyebrow?: s
   return (
     <View style={styles.sectionHeader}>
       <View style={{ flex: 1 }}>
+        <View style={[styles.sectionMarker, { backgroundColor: colors.primary }]} />
         {eyebrow ? <Text style={[styles.eyebrow, { color: colors.primary }]}>{eyebrow.toUpperCase()}</Text> : null}
         <Text style={[styles.sectionTitle, { color: colors.text }]}>{title}</Text>
       </View>
@@ -144,8 +145,9 @@ export function InsightCard({ title, body, tone }: { title: string; body: string
 }
 
 const styles = {
-  card: { borderRadius: 22, borderWidth: 1, padding: 18, marginBottom: 14 },
+  card: { borderRadius: 28, borderWidth: 1, padding: 18, marginBottom: 14 },
   sectionHeader: { flexDirection: "row", alignItems: "flex-end", marginBottom: 12 },
+  sectionMarker: { position: "absolute" as const, left: -10, top: 3, width: 5, height: 30, borderRadius: 6, transform: [{ rotate: "7deg" }] },
   eyebrow: { fontSize: 11, letterSpacing: 1.4, fontWeight: "800", marginBottom: 4 },
   sectionTitle: { fontSize: 20, fontWeight: "800", letterSpacing: -0.4 },
   linkButton: { paddingVertical: 4, paddingHorizontal: 2 },
@@ -176,7 +178,7 @@ const styles = {
   movementTitle: { fontSize: 14, fontWeight: "700" },
   movementSub: { fontSize: 11, marginTop: 3 },
   movementAmount: { fontSize: 14, fontWeight: "800" },
-  insight: { flexDirection: "row", gap: 11, padding: 13, borderWidth: 1, borderRadius: 17, marginBottom: 16, alignItems: "flex-start" },
+  insight: { flexDirection: "row", gap: 11, padding: 13, borderWidth: 1, borderRadius: 23, marginBottom: 16, alignItems: "flex-start" },
   insightIcon: { width: 34, height: 34, borderRadius: 11, alignItems: "center", justifyContent: "center" },
   insightTitle: { fontSize: 13, fontWeight: "800", lineHeight: 18 },
   insightBody: { fontSize: 12, lineHeight: 17, marginTop: 3 },
