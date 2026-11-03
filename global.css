@@ -5,16 +5,16 @@
 html, body, #root {
   margin: 0;
   min-height: 100%;
-  background: #000000;
+  background: #070707;
 }
 
 html[data-theme="light"],
 html[data-theme="light"] body,
-html[data-theme="light"] #root { background: #FFFFFF; }
+html[data-theme="light"] #root { background: #F7F6F1; }
 
 html[data-theme="dark"],
 html[data-theme="dark"] body,
-html[data-theme="dark"] #root { background: #000000; }
+html[data-theme="dark"] #root { background: #070707; }
 
 body::before, body::after {
   content: "";
@@ -27,11 +27,11 @@ body::before, body::after {
   filter: blur(28px);
 }
 
-body::before { top: 8%; left: -70px; background: #7CFFCB; }
-body::after { right: -70px; bottom: 12%; background: #C084FC; }
+body::before { top: 8%; left: -70px; background: #FF35D3; }
+body::after { right: -70px; bottom: 12%; background: #A978FF; }
 
 body {
-  font-family: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Arial Narrow', 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 * { box-sizing: border-box; }

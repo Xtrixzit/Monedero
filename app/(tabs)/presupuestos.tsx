@@ -21,7 +21,7 @@ export default function BudgetsScreen() {
     <ScreenContainer containerClassName="bg-background" safeAreaClassName="bg-background">
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.content}>
-          <View style={styles.headerRow}><View><Text style={[styles.kicker, { color: colors.primary }]}>PLANIFICACIÓN</Text><Text style={[styles.title, { color: colors.text }]}>Presupuestos</Text></View><View style={styles.targetIcon}><MaterialIcons name="track-changes" size={22} color={colors.primary} /></View></View>
+          <View style={styles.headerRow}><View><Text style={[styles.kicker, { color: colors.primary }]}>PLANIFICACIÓN</Text><Text style={[styles.title, { color: colors.text }]}>Presupuestos</Text></View><View style={[styles.targetIcon, { backgroundColor: `${colors.primary}18` }]}><MaterialIcons name="track-changes" size={22} color={colors.primary} /></View></View>
           <View style={styles.monthLine}><MonthSwitcher month={month} onChange={(direction) => setMonth(shiftMonth(month, direction === "prev" ? -1 : 1))} /><Text style={[styles.monthHint, { color: colors.muted }]}>{monthLabel(month)}</Text></View>
 
           <Card accent style={styles.totalCard}>
@@ -44,7 +44,7 @@ export default function BudgetsScreen() {
 function BudgetEditRow({ row, onPress }: { row: CategoryRow; onPress: () => void }) {
   const colors = useColors();
   const ratio = row.limit > 0 ? row.spent / row.limit : 0;
-  const color = ratio > 1 ? colors.expense : ratio > 0.8 ? "#FFC857" : colors.primary;
+  const color = ratio > 1 ? colors.expense : ratio > 0.8 ? colors.warning : colors.primary;
   return <Pressable onPress={onPress} style={styles.budgetItem}>
     <View style={styles.rowTop}><View style={styles.nameWrap}><View style={[styles.dot, { backgroundColor: color }]} /><Text style={[styles.name, { color: colors.text }]}>{row.category}</Text></View><View style={styles.amountWrap}><Text style={[styles.spent, { color: colors.text }]}>{formatCurrency(row.spent)}</Text><Text style={[styles.limit, { color: colors.muted }]}>/ {row.limit ? formatCurrency(row.limit) : "sin límite"}</Text></View><MaterialIcons name="edit" size={17} color={colors.muted} /></View>
     <View style={[styles.track, { backgroundColor: `${colors.muted}18` }]}><View style={[styles.fill, { width: `${Math.max(Math.min(ratio * 100, 100), row.spent ? 3 : 0)}%`, backgroundColor: color }]} /></View>
@@ -64,7 +64,7 @@ function BudgetModal({ month, row, visible, onClose, onSave }: { month: string; 
     <View style={styles.modalHeader}><View><Text style={[styles.modalEyebrow, { color: colors.primary }]}>LÍMITE MENSUAL</Text><Text style={[styles.modalTitle, { color: colors.text }]}>{row?.category}</Text></View><Pressable onPress={onClose}><MaterialIcons name="close" size={23} color={colors.muted} /></Pressable></View>
     <Text style={[styles.modalDescription, { color: colors.muted }]}>Define cuánto quieres reservar para {row?.category?.toLowerCase()} en {monthLabel(month).toLowerCase()}.</Text>
     <TextInput autoFocus value={value} onChangeText={setValue} keyboardType="decimal-pad" placeholder="$ 0" placeholderTextColor={colors.muted} style={[styles.amountInput, { color: colors.text, borderColor: colors.border }]} />
-    <Pressable onPress={save} style={[styles.saveButton, { backgroundColor: colors.primary }]}><Text style={styles.saveButtonText}>Guardar límite</Text></Pressable>
+    <Pressable onPress={save} style={[styles.saveButton, { backgroundColor: colors.primary }]}><Text style={[styles.saveButtonText, { color: colors.onPrimary }]}>Guardar límite</Text></Pressable>
   </View></View></Modal>;
 }
 
@@ -110,5 +110,5 @@ const styles = StyleSheet.create({
   modalDescription: { fontSize: 12, lineHeight: 18, marginBottom: 16 },
   amountInput: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 13, fontSize: 25, fontWeight: "900", marginBottom: 11 },
   saveButton: { borderRadius: 999, alignItems: "center", paddingVertical: 13 },
-  saveButtonText: { color: "#061419", fontSize: 13, fontWeight: "900" },
+  saveButtonText: { color: "#080808", fontSize: 13, fontWeight: "900" },
 });

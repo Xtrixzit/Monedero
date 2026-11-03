@@ -27,6 +27,8 @@ La identidad evolucionó hacia un grafiti financiero: símbolo de alcancía con 
 
 Las funciones de expansión permanecen dentro de las pestañas existentes: el Resumen contiene metas de ahorro con aportes; Movimientos ofrece duplicado y plantillas recurrentes con registro directo; Ajustes controla las alertas locales. El modelo local migra de forma tolerante a la versión 2 y conserva los datos existentes.
 
+La referencia visual aportada orienta el siguiente refinamiento: estética de póster financiero con titulares muy pesados, superficies crema/blanco o negro carbón, contornos visibles, cápsulas translúcidas y acentos rosa neón, lima y violeta. Los tokens se aplican globalmente a Claro y Oscuro para que cambie la luminosidad, no la identidad: el texto siempre conserva contraste y las tarjetas mantienen profundidad, bordes y brillo ambiental.
+
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño

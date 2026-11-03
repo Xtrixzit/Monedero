@@ -50,7 +50,9 @@
 - [x] Los movimientos se pueden duplicar desde el historial, creando una copia con fecha actual y descripción identificable.
 - [x] Movimientos incluye plantillas de gastos recurrentes con importe, categoría y día mensual, además de una acción Registrar para convertirlas en un gasto.
 - [x] Ajustes permite activar alertas locales con permiso explícito; la app notifica cuando una categoría cruza su presupuesto y mantiene la opción desactivable.
-- [x] Esta actualización queda identificada como versión `1.5.0` con `versionCode 6`.
+- [x] La actualización de funciones queda identificada como versión `1.5.0` con `versionCode 6`; el rediseño visual siguiente queda en `1.6.0` con `versionCode 7`.
+- [x] La paleta global se actualiza para ambos temas con estética de póster fintech: crema/blanco cálido o negro carbón, rosa neón, lima y violeta.
+- [x] Tarjetas, encabezados, botones y fondos comparten contornos, radios, peso tipográfico y transparencias coherentes con la referencia visual.
 
 ## Preparación para Google Play
 - [ ] Publicar una política de privacidad HTTPS y enlazarla desde Ajustes y la ficha de Play Store.

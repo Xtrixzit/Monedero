@@ -145,11 +145,11 @@ export function InsightCard({ title, body, tone }: { title: string; body: string
 }
 
 const styles = {
-  card: { borderRadius: 28, borderWidth: 1, padding: 18, marginBottom: 14 },
+  card: { borderRadius: 30, borderWidth: 1.5, padding: 18, marginBottom: 14 },
   sectionHeader: { flexDirection: "row", alignItems: "flex-end", marginBottom: 12 },
   sectionMarker: { position: "absolute" as const, left: -10, top: 3, width: 5, height: 30, borderRadius: 6, transform: [{ rotate: "7deg" }] },
   eyebrow: { fontSize: 11, letterSpacing: 1.4, fontWeight: "800", marginBottom: 4 },
-  sectionTitle: { fontSize: 20, fontWeight: "800", letterSpacing: -0.4 },
+  sectionTitle: { fontSize: 21, fontWeight: "900", letterSpacing: -0.8 },
   linkButton: { paddingVertical: 4, paddingHorizontal: 2 },
   linkText: { fontSize: 13, fontWeight: "700" },
   monthSwitcher: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", borderRadius: 999, borderWidth: 1, paddingVertical: 6, paddingHorizontal: 8 },
@@ -157,7 +157,7 @@ const styles = {
   monthText: { fontSize: 13, fontWeight: "700", marginHorizontal: 8 },
   metric: { flex: 1 },
   metricLabel: { fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.7, marginBottom: 5 },
-  metricValue: { fontSize: 18, fontWeight: "800" },
+  metricValue: { fontSize: 18, fontWeight: "900" },
   budgetRow: { marginBottom: 17 },
   budgetRowTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 },
   categoryNameWrap: { flexDirection: "row", alignItems: "center", flex: 1 },
@@ -175,7 +175,7 @@ const styles = {
   movementRow: { flexDirection: "row", alignItems: "center", paddingVertical: 11, gap: 11 },
   movementIcon: { width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   movementDetails: { flex: 1 },
-  movementTitle: { fontSize: 14, fontWeight: "700" },
+  movementTitle: { fontSize: 14, fontWeight: "900" },
   movementSub: { fontSize: 11, marginTop: 3 },
   movementAmount: { fontSize: 14, fontWeight: "800" },
   insight: { flexDirection: "row", gap: 11, padding: 13, borderWidth: 1, borderRadius: 23, marginBottom: 16, alignItems: "flex-start" },
