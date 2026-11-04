@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { Animated, StyleSheet, View } from "react-native";
-import Svg, { Circle, G, Line, Path, Polygon, Rect, Text as SvgText } from "react-native-svg";
+import Svg, { Circle, Defs, Ellipse, G, Line, LinearGradient, Path, Polygon, Rect, Stop, Text as SvgText } from "react-native-svg";
 
 import { useColors } from "@/hooks/use-colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
@@ -11,26 +11,67 @@ export function CyberpunkBackdrop() {
   const scheme = useColorScheme();
   const { themePreset } = useThemeContext();
   const pulse = useMemo(() => new Animated.Value(0), []);
+  const drift = useMemo(() => new Animated.Value(0), []);
+  const flicker = useMemo(() => new Animated.Value(0), []);
   useEffect(() => {
     const loop = Animated.loop(Animated.sequence([
       Animated.timing(pulse, { toValue: 1, duration: 4400, useNativeDriver: true }),
       Animated.timing(pulse, { toValue: 0, duration: 4400, useNativeDriver: true }),
     ]));
-    loop.start();
-    return () => { loop.stop(); pulse.stopAnimation(); };
-  }, [pulse]);
+    const driftLoop = Animated.loop(Animated.sequence([
+      Animated.timing(drift, { toValue: 1, duration: 9000, useNativeDriver: true }),
+      Animated.timing(drift, { toValue: 0, duration: 9000, useNativeDriver: true }),
+    ]));
+    const flickerLoop = Animated.loop(Animated.sequence([
+      Animated.timing(flicker, { toValue: 1, duration: 1800, useNativeDriver: true }),
+      Animated.delay(700),
+      Animated.timing(flicker, { toValue: 0, duration: 1200, useNativeDriver: true }),
+      Animated.delay(2500),
+    ]));
+    loop.start(); driftLoop.start(); flickerLoop.start();
+    return () => { loop.stop(); driftLoop.stop(); flickerLoop.stop(); pulse.stopAnimation(); drift.stopAnimation(); flicker.stopAnimation(); };
+  }, [drift, flicker, pulse]);
 
   const ink = colors.text;
   const neon = colors.primary;
   const cyan = colors.income;
   const accent = colors.secondary;
   const alert = colors.expense;
-  const opacity = scheme === "dark" ? 0.24 : 0.09;
+  const opacity = scheme === "dark" ? 0.38 : 0.22;
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <Animated.View style={[StyleSheet.absoluteFill, { opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [opacity * 0.7, opacity] }), transform: [{ translateY: pulse.interpolate({ inputRange: [0, 1], outputRange: [0, -5] }) }] }]}>
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: flicker.interpolate({ inputRange: [0, 1], outputRange: [0.28, 0.68] }), transform: [{ translateX: drift.interpolate({ inputRange: [0, 1], outputRange: [-10, 10] }) }] }]}>
+        <Svg width="100%" height="100%" viewBox="0 0 390 844" preserveAspectRatio="none">
+          <Defs><LinearGradient id="floatGlow" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor={neon} stopOpacity="0.65" /><Stop offset="1" stopColor={accent} stopOpacity="0.05" /></LinearGradient></Defs>
+          {themePreset === "cyberpunk" ? <G>
+            <Ellipse cx="58" cy="190" rx="42" ry="18" fill="url(#floatGlow)" opacity="0.18" />
+            <Polygon points="300,54 350,32 374,76 328,94" fill="url(#floatGlow)" opacity="0.22" />
+            <Circle cx="350" cy="590" r="20" fill="none" stroke={cyan} strokeWidth="2" strokeDasharray="3 6" />
+          </G> : null}
+          {themePreset === "ugly" ? <G>
+            <Circle cx="326" cy="204" r="15" fill={alert} opacity="0.24" /><Circle cx="350" cy="222" r="7" fill={neon} opacity="0.32" />
+            <Path d="M36 760c18-30 35-30 52 0 18-30 35-30 52 0" fill="none" stroke={accent} strokeWidth="7" strokeLinecap="round" opacity="0.42" />
+          </G> : null}
+          {themePreset === "watchdogs" ? <G>
+            <Rect x="270" y="190" width="92" height="44" rx="5" fill="url(#floatGlow)" opacity="0.28" />
+            <Circle cx="315" cy="212" r="9" fill="none" stroke={alert} strokeWidth="2" /><Circle cx="315" cy="212" r="3" fill={alert} />
+          </G> : null}
+          {themePreset === "synthwave" ? <G>
+            <Ellipse cx="72" cy="170" rx="35" ry="12" fill={accent} opacity="0.3" /><Ellipse cx="320" cy="380" rx="44" ry="16" fill={alert} opacity="0.2" />
+          </G> : null}
+          {themePreset === "matrix" ? <G>
+            <Rect x="22" y="214" width="118" height="54" fill="url(#floatGlow)" opacity="0.18" /><Rect x="246" y="548" width="120" height="68" fill="url(#floatGlow)" opacity="0.2" />
+          </G> : null}
+        </Svg>
+      </Animated.View>
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [opacity * 0.7, opacity] }), transform: [{ translateY: pulse.interpolate({ inputRange: [0, 1], outputRange: [0, -5] }) }] }] }>
           <Svg width="100%" height="100%" viewBox="0 0 390 844" preserveAspectRatio="none">
+          <Defs>
+            <LinearGradient id="sceneGradient" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor={neon} stopOpacity="0.7" /><Stop offset="0.55" stopColor={accent} stopOpacity="0.28" /><Stop offset="1" stopColor={alert} stopOpacity="0.08" /></LinearGradient>
+            <LinearGradient id="panelGradient" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={cyan} stopOpacity="0.22" /><Stop offset="1" stopColor={neon} stopOpacity="0.03" /></LinearGradient>
+          </Defs>
           {themePreset === "watchdogs" ? <G opacity={0.9}>
+            <Rect x="8" y="42" width="374" height="142" rx="16" fill="url(#panelGradient)" opacity="0.65" />
             <Rect x="18" y="70" width="150" height="92" fill="none" stroke={neon} strokeWidth="1.5" strokeDasharray="5 4" />
             <Line x1="18" y1="112" x2="168" y2="112" stroke={cyan} strokeWidth="1" /><Line x1="92" y1="70" x2="92" y2="162" stroke={cyan} strokeWidth="1" />
             <Circle cx="92" cy="112" r="18" fill="none" stroke={alert} strokeWidth="2" /><Circle cx="92" cy="112" r="4" fill={alert} />
@@ -41,9 +82,11 @@ export function CyberpunkBackdrop() {
             <SvgText x="241" y="382" fill={alert} fontSize="8" fontFamily="monospace">CAM_04 // TRACE</SvgText>
             <Line x1="241" y1="398" x2="344" y2="398" stroke={neon} strokeWidth="2" /><Line x1="241" y1="412" x2="320" y2="412" stroke={cyan} strokeWidth="2" />
             <Path d="M36 664l38-55 38 55M112 664l38-82 38 82M190 664l38-46 38 46M268 664l38-102 38 102" fill="none" stroke={neon} strokeWidth="2" />
+            <Polygon points="16,680 62,610 112,680 154,580 204,680 252,620 302,680 346,560 382,680" fill={cyan} opacity="0.12" />
             <SvgText x="22" y="700" fill={cyan} fontSize="9" fontFamily="monospace">{"// WATCH THE WATCHERS //"}</SvgText>
           </G> : null}
           {themePreset === "ugly" ? <G opacity={0.9}>
+            <Path d="M0 174c42-24 58 28 98 0s61 25 104-2 64 26 104-3 58 17 84-2v100H0Z" fill={alert} opacity="0.08" />
             <Path d="M22 250 l30-28 31 28-31 28z" fill="none" stroke={neon} strokeWidth="4" transform="rotate(-8 52 250)" />
             <SvgText x="24" y="304" fill={alert} fontSize="18" fontWeight="900" fontFamily="sans-serif">CASH!</SvgText>
             <Path d="M248 330 l23-31 24 31-24 31z" fill="none" stroke={accent} strokeWidth="4" />
@@ -54,21 +97,26 @@ export function CyberpunkBackdrop() {
             <Circle cx="68" cy="610" r="28" fill="none" stroke={accent} strokeWidth="5" /><Path d="M40 610h56M68 582v56" stroke={accent} strokeWidth="4" />
             <SvgText x="112" y="620" fill={alert} fontSize="20" fontWeight="900" fontFamily="sans-serif">NO BANKS</SvgText>
             <Line x1="18" y1="676" x2="372" y2="676" stroke={neon} strokeWidth="6" strokeDasharray="22 12" />
+            <Polygon points="14,744 78,690 130,734 188,676 242,731 310,684 378,742 378,844 14,844" fill="url(#sceneGradient)" opacity="0.24" />
           </G> : null}
           {themePreset === "synthwave" ? <G opacity={0.9}>
-            <Circle cx="194" cy="214" r="58" fill={alert} opacity={0.18} stroke={alert} strokeWidth="2" />
+            <Circle cx="194" cy="214" r="78" fill="url(#sceneGradient)" opacity="0.3" stroke={alert} strokeWidth="2" />
+            <Polygon points="0,470 76,370 136,450 198,340 260,450 326,360 390,470 390,844 0,844" fill={accent} opacity="0.14" />
             {[0, 1, 2, 3, 4].map((index) => <Line key={`sun-${index}`} x1="145" y1={186 + index * 12} x2="243" y2={186 + index * 12} stroke={alert} strokeWidth="2" />)}
             <Path d="M0 470 L390 470 M0 500 L390 500 M0 540 L390 540" stroke={accent} strokeWidth="1" opacity={0.8} />
           </G> : null}
           {themePreset === "matrix" ? <G opacity={0.78}>
             {[22, 54, 86, 118, 150, 182, 214, 246, 278, 310, 342, 374].map((x, index) => <Line key={`rain-${x}`} x1={x} y1={40 + (index % 4) * 18} x2={x} y2={310 + (index % 5) * 20} stroke={neon} strokeWidth={index % 3 === 0 ? 2 : 1} strokeDasharray="3 10" />)}
             <SvgText x="24" y="360" fill={neon} fontSize="9" fontFamily="monospace">01001100 45444747 01001111</SvgText>
-            <Rect x="48" y="430" width="294" height="100" fill="none" stroke={neon} strokeWidth="1" />
+            <Rect x="48" y="430" width="294" height="100" rx="8" fill="url(#panelGradient)" opacity="0.75" stroke={neon} strokeWidth="1" />
             <SvgText x="62" y="455" fill={neon} fontSize="8" fontFamily="monospace">ACCESS: LOCAL_LEDGER</SvgText>
             <SvgText x="62" y="478" fill={cyan} fontSize="8" fontFamily="monospace">STATUS: ENCRYPTED</SvgText>
             <SvgText x="62" y="501" fill={accent} fontSize="8" fontFamily="monospace">BALANCE: 000000.00</SvgText>
           </G> : null}
           {themePreset === "cyberpunk" ? <G opacity={0.95}>
+            <Polygon points="0,844 0,690 36,650 66,680 94,590 128,640 162,548 198,620 230,510 266,600 300,540 334,620 362,570 390,610 390,844" fill="url(#sceneGradient)" opacity="0.35" />
+            <Rect x="18" y="386" width="174" height="96" rx="12" fill="url(#panelGradient)" opacity="0.68" />
+            <Circle cx="304" cy="382" r="52" fill={accent} opacity="0.08" stroke={cyan} strokeWidth="2" />
             <Path d="M0 650h390M0 682h390M0 720h390M0 764h390" stroke={accent} strokeWidth="1" opacity={0.8} />
             <Path d="M0 844L84 650 164 844M98 844L202 610 298 844M214 844L318 650 390 844" fill="none" stroke={neon} strokeWidth="2" />
             <Polygon points="24,620 48,592 72,620" fill={cyan} opacity="0.35" /><Polygon points="315,620 340,575 365,620" fill={alert} opacity="0.3" />

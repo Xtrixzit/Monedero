@@ -56,6 +56,7 @@
 - [x] La identidad Vault Terminal usa tipografía monoespaciada tipo hacker, etiquetas `VAULT://`, nomenclatura de ledger y una bóveda bancaria vectorial persistente con circuitos, escudo, skyline y paneles de código integrada en todas las pantallas, tutorial y bloqueo local.
 - [x] La revisión cyberpunk sustituye el verde por cian eléctrico, violeta ultravioleta y rosa glitch; el logo es una alcancía con visor, antenas y circuitos, y la tipografía conserva una familia monoespaciada futurista compatible con iOS, Android y Web.
 - [x] “Paleta de seguridad” funciona como selector persistente de identidad: Tokyo Cyberpunk, Ugly Cash, Watch Dogs Urbano, Synthwave 2088 y Matrix Terminal cambian paleta, tipografía y gráficos de fondo; botones, gestos y animaciones permanecen compartidos.
+- [x] Los fondos de cada identidad usan composiciones llamativas con rellenos, gradientes, paneles, stickers, skyline, nodos de vigilancia, sol retro o lluvia de código según el preset, además de parallax, brillo pulsante, flicker y elementos flotantes ligeros.
 
 ## Preparación para Google Play
 - [ ] Publicar una política de privacidad HTTPS y enlazarla desde Ajustes y la ficha de Play Store.

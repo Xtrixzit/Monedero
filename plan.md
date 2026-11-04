@@ -37,6 +37,8 @@ La revisión visual reemplaza el verde fósforo por cian eléctrico, violeta ult
 
 La función de paleta ahora es un selector de identidad persistente separado del modo claro/oscuro. Incluye Tokyo Cyberpunk, Ugly Cash, Watch Dogs Urbano, Synthwave 2088 y Matrix Terminal. Cada identidad cambia tokens, familia tipográfica, etiquetas y escena vectorial de fondo; los componentes de botón, gestos y bucles de animación se comparten para conservar la misma interacción.
 
+Las escenas ya no dependen de líneas genéricas: usan composiciones propias con rellenos, gradientes, paneles, skyline, stickers, nodos de vigilancia, sol retro, lluvia de código y HUDs. Cada fondo añade un movimiento ambiental ligero —parallax, brillo pulsante, flicker y elementos flotantes— mediante Animated + SVG nativo, evitando videos pesados y preservando el rendimiento móvil.
+
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño
