@@ -5,6 +5,7 @@ import { Platform, View } from "react-native";
 
 import { HapticTab } from "@/components/haptic-tab";
 import { useColors } from "@/hooks/use-colors";
+import { HACKER_FONT } from "@/lib/typography";
 
 export default function TabLayout() {
   const colors = useColors();
@@ -14,13 +15,14 @@ export default function TabLayout() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <Tabs
+      detachInactiveScreens={false}
       screenOptions={{
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarStyle: { paddingTop: 8, paddingBottom: bottomPadding, height: tabBarHeight, backgroundColor: colors.surface, borderTopColor: colors.primary, borderTopWidth: 1 },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: "700" },
+        tabBarLabelStyle: { fontSize: 10, fontWeight: "700", fontFamily: HACKER_FONT, letterSpacing: 0.2 },
       }}
       >
       <Tabs.Screen name="index" options={{ title: "Resumen", tabBarIcon: ({ color }) => <MaterialIcons size={23} name="space-dashboard" color={color} /> }} />

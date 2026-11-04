@@ -41,8 +41,8 @@ export default function HomeScreen() {
             <View style={styles.brandBlock}>
               <View style={[styles.brandBadge, { backgroundColor: colors.surface, borderColor: colors.border }]}><BrandMark size={34} color={colors.primary} ink={colors.text} /></View>
               <View>
-              <Text style={[styles.kicker, { color: colors.primary }]}>ALCANCÍA MÓVIL</Text>
-              <Text style={[styles.greeting, { color: colors.text }]}>Dinero con actitud.</Text>
+              <Text style={[styles.kicker, { color: colors.primary }]}>VAULT // ALCANCÍA MÓVIL</Text>
+              <Text style={[styles.greeting, { color: colors.text }]}>Tu dinero es código.</Text>
               </View>
             </View>
             <View style={styles.actions}>
@@ -61,7 +61,7 @@ export default function HomeScreen() {
           <Card accent style={styles.heroCard}>
             <View style={styles.heroHeader}>
               <View>
-                <Text style={[styles.heroLabel, { color: colors.muted }]}>SALDO DISPONIBLE</Text>
+                <Text style={[styles.heroLabel, { color: colors.muted }]}>LEDGER // SALDO DISPONIBLE</Text>
                 <Text style={[styles.heroAmount, { color: colors.text }]}>{formatCurrency(balance)}</Text>
               </View>
               <View style={[styles.pulse, { backgroundColor: `${colors.primary}18` }]}><Animated.View style={[styles.pulseDot, { backgroundColor: colors.primary, transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.7] }) }], opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 0.45] }) }]} /><Text style={[styles.pulseText, { color: colors.primary }]}>EN CONTROL</Text></View>

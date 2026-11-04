@@ -53,6 +53,7 @@
 - [x] La actualización de funciones queda identificada como versión `1.5.0` con `versionCode 6`; el rediseño visual siguiente queda en `1.6.0` con `versionCode 7`.
 - [x] La paleta global se actualiza para ambos temas con estética de póster fintech: crema/blanco cálido o negro carbón, rosa neón, lima y violeta.
 - [x] Tarjetas, encabezados, botones y fondos comparten contornos, radios, peso tipográfico y transparencias coherentes con la referencia visual.
+- [x] La identidad Vault Terminal usa tipografía monoespaciada tipo hacker, etiquetas `VAULT://`, nomenclatura de ledger y una bóveda bancaria vectorial persistente con circuitos, escudo, skyline y paneles de código integrada en todas las pantallas, tutorial y bloqueo local.
 
 ## Preparación para Google Play
 - [ ] Publicar una política de privacidad HTTPS y enlazarla desde Ajustes y la ficha de Play Store.

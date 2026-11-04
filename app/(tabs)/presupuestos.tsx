@@ -21,7 +21,7 @@ export default function BudgetsScreen() {
     <ScreenContainer containerClassName="bg-background" safeAreaClassName="bg-background">
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.content}>
-          <View style={styles.headerRow}><View><Text style={[styles.kicker, { color: colors.primary }]}>PLANIFICACIÓN</Text><Text style={[styles.title, { color: colors.text }]}>Presupuestos</Text></View><View style={[styles.targetIcon, { backgroundColor: `${colors.primary}18` }]}><MaterialIcons name="track-changes" size={22} color={colors.primary} /></View></View>
+          <View style={styles.headerRow}><View><Text style={[styles.kicker, { color: colors.primary }]}>VAULT // ASIGNACIÓN</Text><Text style={[styles.title, { color: colors.text }]}>Presupuestos</Text></View><View style={[styles.targetIcon, { backgroundColor: `${colors.primary}18` }]}><MaterialIcons name="track-changes" size={22} color={colors.primary} /></View></View>
           <View style={styles.monthLine}><MonthSwitcher month={month} onChange={(direction) => setMonth(shiftMonth(month, direction === "prev" ? -1 : 1))} /><Text style={[styles.monthHint, { color: colors.muted }]}>{monthLabel(month)}</Text></View>
 
           <Card accent style={styles.totalCard}>

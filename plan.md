@@ -31,6 +31,8 @@ La referencia visual aportada orienta el siguiente refinamiento: estética de p�
 
 El fondo persistente añade una ilustración vectorial Tokyo cyberpunk —cables, skyline, retícula, letrero y trazos de graffiti— detrás de cada contenedor de pantalla, además del tutorial y bloqueo local. Los contenedores de las pestañas permanecen montados para que el pulso ambiental continúe al cambiar entre Resumen, Movimientos, Presupuestos y Ajustes. En Claro el rosa baja a magenta editorial; en Oscuro conserva mayor luminancia neón.
 
+La siguiente capa de identidad se denomina **Vault Terminal**: una tipografía monoespaciada de sistema, etiquetas con sintaxis `VAULT://` y una bóveda bancaria vectorial integrada en el fondo. Circuitos, columnas, escudo, ledger local y paneles de código aparecen en todas las superficies sin bloquear gestos; el verde fósforo marca seguridad y margen, el cian marca operaciones y el magenta queda reservado para alertas.
+
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño

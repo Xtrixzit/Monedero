@@ -11,7 +11,7 @@ const ONBOARDING_KEY = "alcancia-movil.onboarding.v1";
 const STEPS = [
   {
     icon: "savings" as const,
-    eyebrow: "BIENVENIDO A ALCANCÍA MÓVIL",
+    eyebrow: "VAULT://LOCAL · ALCANCÍA MÓVIL",
     title: "Empieza con una hoja en blanco.",
     body: "Tus valores empiezan en $0. Registra tus propios ingresos, gastos y límites para que el panel hable de tu vida real.",
   },

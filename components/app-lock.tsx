@@ -17,7 +17,7 @@ export function AppLock() {
   return <View style={[styles.overlay, { backgroundColor: colors.background }]}>
     <CyberpunkBackdrop />
     <View style={[styles.logo, { backgroundColor: colors.surface, borderColor: colors.primary, borderWidth: 1 }]}><BrandMark size={48} color={colors.primary} ink={colors.text} /></View>
-    <Text style={[styles.kicker, { color: colors.primary }]}>ALCANCÍA MÓVIL</Text>
+    <Text style={[styles.kicker, { color: colors.primary }]}>VAULT://LOCAL · ALCANCÍA MÓVIL</Text>
     <Text style={[styles.title, { color: colors.text }]}>Tu dinero está protegido</Text>
     <Text style={[styles.subtitle, { color: colors.muted }]}>Introduce tu PIN para continuar{profile?.name ? `, ${profile.name}` : ""}.</Text>
     <TextInput autoFocus value={pin} onChangeText={(value) => { setError(false); setPin(value.replace(/\D/g, "").slice(0, 6)); }} keyboardType="number-pad" secureTextEntry maxLength={6} placeholder="••••" placeholderTextColor={colors.muted} style={[styles.pin, { color: colors.text, borderColor: error ? colors.error : colors.border, backgroundColor: colors.surface }]} onSubmitEditing={submit} />
