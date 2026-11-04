@@ -36,12 +36,24 @@ export function CyberpunkBackdrop() {
             <Circle cx="92" cy="112" r="18" fill="none" stroke={alert} strokeWidth="2" /><Circle cx="92" cy="112" r="4" fill={alert} />
             <SvgText x="28" y="90" fill={neon} fontSize="8" fontFamily="monospace">CITY_NET // NODE 07</SvgText>
             <Path d="M20 454h74l24-28h82l26 28h145" fill="none" stroke={accent} strokeWidth="2" strokeDasharray="4 7" />
+            <Path d="M16 516h358M16 544h358M16 572h358" stroke={cyan} strokeWidth="1" strokeDasharray="2 11" />
+            <Rect x="230" y="360" width="132" height="86" fill="none" stroke={alert} strokeWidth="1" />
+            <SvgText x="241" y="382" fill={alert} fontSize="8" fontFamily="monospace">CAM_04 // TRACE</SvgText>
+            <Line x1="241" y1="398" x2="344" y2="398" stroke={neon} strokeWidth="2" /><Line x1="241" y1="412" x2="320" y2="412" stroke={cyan} strokeWidth="2" />
+            <Path d="M36 664l38-55 38 55M112 664l38-82 38 82M190 664l38-46 38 46M268 664l38-102 38 102" fill="none" stroke={neon} strokeWidth="2" />
+            <SvgText x="22" y="700" fill={cyan} fontSize="9" fontFamily="monospace">{"// WATCH THE WATCHERS //"}</SvgText>
           </G> : null}
           {themePreset === "ugly" ? <G opacity={0.9}>
             <Path d="M22 250 l30-28 31 28-31 28z" fill="none" stroke={neon} strokeWidth="4" transform="rotate(-8 52 250)" />
             <SvgText x="24" y="304" fill={alert} fontSize="18" fontWeight="900" fontFamily="sans-serif">CASH!</SvgText>
             <Path d="M248 330 l23-31 24 31-24 31z" fill="none" stroke={accent} strokeWidth="4" />
             <Line x1="22" y1="420" x2="168" y2="420" stroke={neon} strokeWidth="5" strokeDasharray="14 8" />
+            <Path d="M25 470c18-26 32 22 49-4s29 24 48-5 31 19 51-8" fill="none" stroke={alert} strokeWidth="5" strokeLinecap="round" />
+            <Polygon points="240,470 268,445 296,470 282,505 253,505" fill={neon} opacity="0.18" stroke={neon} strokeWidth="3" />
+            <SvgText x="246" y="485" fill={neon} fontSize="11" fontWeight="900" fontFamily="sans-serif">$ALC</SvgText>
+            <Circle cx="68" cy="610" r="28" fill="none" stroke={accent} strokeWidth="5" /><Path d="M40 610h56M68 582v56" stroke={accent} strokeWidth="4" />
+            <SvgText x="112" y="620" fill={alert} fontSize="20" fontWeight="900" fontFamily="sans-serif">NO BANKS</SvgText>
+            <Line x1="18" y1="676" x2="372" y2="676" stroke={neon} strokeWidth="6" strokeDasharray="22 12" />
           </G> : null}
           {themePreset === "synthwave" ? <G opacity={0.9}>
             <Circle cx="194" cy="214" r="58" fill={alert} opacity={0.18} stroke={alert} strokeWidth="2" />
@@ -51,7 +63,20 @@ export function CyberpunkBackdrop() {
           {themePreset === "matrix" ? <G opacity={0.78}>
             {[22, 54, 86, 118, 150, 182, 214, 246, 278, 310, 342, 374].map((x, index) => <Line key={`rain-${x}`} x1={x} y1={40 + (index % 4) * 18} x2={x} y2={310 + (index % 5) * 20} stroke={neon} strokeWidth={index % 3 === 0 ? 2 : 1} strokeDasharray="3 10" />)}
             <SvgText x="24" y="360" fill={neon} fontSize="9" fontFamily="monospace">01001100 45444747 01001111</SvgText>
+            <Rect x="48" y="430" width="294" height="100" fill="none" stroke={neon} strokeWidth="1" />
+            <SvgText x="62" y="455" fill={neon} fontSize="8" fontFamily="monospace">ACCESS: LOCAL_LEDGER</SvgText>
+            <SvgText x="62" y="478" fill={cyan} fontSize="8" fontFamily="monospace">STATUS: ENCRYPTED</SvgText>
+            <SvgText x="62" y="501" fill={accent} fontSize="8" fontFamily="monospace">BALANCE: 000000.00</SvgText>
           </G> : null}
+          {themePreset === "cyberpunk" ? <G opacity={0.95}>
+            <Path d="M0 650h390M0 682h390M0 720h390M0 764h390" stroke={accent} strokeWidth="1" opacity={0.8} />
+            <Path d="M0 844L84 650 164 844M98 844L202 610 298 844M214 844L318 650 390 844" fill="none" stroke={neon} strokeWidth="2" />
+            <Polygon points="24,620 48,592 72,620" fill={cyan} opacity="0.35" /><Polygon points="315,620 340,575 365,620" fill={alert} opacity="0.3" />
+            <SvgText x="20" y="586" fill={neon} fontSize="9" fontFamily="monospace">NIGHT_CITY // LOCAL_LEDGER</SvgText>
+            <SvgText x="242" y="748" fill={alert} fontSize="8" fontFamily="monospace">NEON // TRUST // CASH</SvgText>
+          </G> : null}
+          {/* Base de bóveda y HUD: exclusiva de Tokyo Cyberpunk */}
+          <G opacity={themePreset === "cyberpunk" ? 1 : 0}>
           {/* Grid de terminal y rutas de transferencia */}
           <Path d="M-20 126 C 42 76, 96 164, 154 106 S 276 45, 420 118" fill="none" stroke={neon} strokeWidth="3" strokeLinecap="round" />
           <Path d="M-16 138 C 42 91, 95 178, 156 120 S 278 59, 420 132" fill="none" stroke={cyan} strokeWidth="1.4" strokeDasharray="7 8" />
@@ -89,6 +114,7 @@ export function CyberpunkBackdrop() {
           <Line x1="0" y1="760" x2="390" y2="712" stroke={cyan} strokeWidth="1" strokeDasharray="8 10" />
           <Path d="M72 704 l12 -20 12 20 -12 20 z M161 691 l12 -28 12 28 -12 28 z M278 677 l15 -36 15 36 -15 36 z" fill="none" stroke={ink} strokeWidth="2" />
           <SvgText x="18" y="814" fill={neon} fontSize="8" fontFamily="monospace" letterSpacing="1.5">{"// MONEY IS CODE // TRUST LOCAL //"}</SvgText>
+          </G>
         </Svg>
       </Animated.View>
     </View>
