@@ -1,6 +1,6 @@
 /** @type {const} */
 const themeColors = {
-  primary: { light: '#FF35D3', dark: '#FF4DDB' },
+  primary: { light: '#C43B91', dark: '#FF4DDB' },
   onPrimary: { light: '#080808', dark: '#080808' },
   background: { light: '#F7F6F1', dark: '#070707' },
   surface: { light: 'rgba(255,255,255,0.88)', dark: 'rgba(24,24,24,0.9)' },
@@ -12,7 +12,7 @@ const themeColors = {
   error: { light: '#E9356B', dark: '#FF6B8A' },
   income: { light: '#7C3AED', dark: '#B98CFF' },
   expense: { light: '#E9356B', dark: '#FF6B8A' },
-  secondary: { light: '#6D28D9', dark: '#A978FF' },
+  secondary: { light: '#6243B8', dark: '#A978FF' },
 };
 
 module.exports = { themeColors };

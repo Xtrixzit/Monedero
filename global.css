@@ -27,7 +27,7 @@ body::before, body::after {
   filter: blur(28px);
 }
 
-body::before { top: 8%; left: -70px; background: #FF35D3; }
+body::before { top: 8%; left: -70px; background: #E5A8CE; }
 body::after { right: -70px; bottom: 12%; background: #A978FF; }
 
 body {

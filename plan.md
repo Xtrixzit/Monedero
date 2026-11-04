@@ -29,6 +29,8 @@ Las funciones de expansión permanecen dentro de las pestañas existentes: el Re
 
 La referencia visual aportada orienta el siguiente refinamiento: estética de póster financiero con titulares muy pesados, superficies crema/blanco o negro carbón, contornos visibles, cápsulas translúcidas y acentos rosa neón, lima y violeta. Los tokens se aplican globalmente a Claro y Oscuro para que cambie la luminosidad, no la identidad: el texto siempre conserva contraste y las tarjetas mantienen profundidad, bordes y brillo ambiental.
 
+El fondo persistente añade una ilustración vectorial Tokyo cyberpunk —cables, skyline, retícula, letrero y trazos de graffiti— detrás de cada contenedor de pantalla, además del tutorial y bloqueo local. Los contenedores de las pestañas permanecen montados para que el pulso ambiental continúe al cambiar entre Resumen, Movimientos, Presupuestos y Ajustes. En Claro el rosa baja a magenta editorial; en Oscuro conserva mayor luminancia neón.
+
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño

@@ -2,6 +2,7 @@ import { View, type ViewProps } from "react-native";
 import { SafeAreaView, type Edge } from "react-native-safe-area-context";
 
 import { cn } from "@/lib/utils";
+import { CyberpunkBackdrop } from "@/components/cyberpunk-backdrop";
 
 export interface ScreenContainerProps extends ViewProps {
   /**
@@ -56,10 +57,11 @@ export function ScreenContainer({
       )}
       {...props}
     >
+      <CyberpunkBackdrop />
       <SafeAreaView
         edges={edges}
         className={cn("flex-1", safeAreaClassName)}
-        style={style}
+        style={[{ backgroundColor: "transparent" }, style]}
       >
         <View className={cn("flex-1", className)}>{children}</View>
       </SafeAreaView>

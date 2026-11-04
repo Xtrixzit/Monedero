@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useColors } from "@/hooks/use-colors";
 import { BrandMark } from "@/components/brand-mark";
+import { CyberpunkBackdrop } from "@/components/cyberpunk-backdrop";
 
 const ONBOARDING_KEY = "alcancia-movil.onboarding.v1";
 
@@ -55,7 +56,8 @@ export function Onboarding() {
   if (!ready) return null;
   return (
     <Modal visible={visible} animationType="fade" onRequestClose={finish}>
-      <View style={styles.screen}>
+      <View style={[styles.screen, { backgroundColor: colors.background }]}>
+        <CyberpunkBackdrop />
         <View style={styles.brandRow}><View style={[styles.brandMark, { backgroundColor: colors.surface }]}><BrandMark size={34} color={colors.primary} ink={colors.text} /></View><Text style={[styles.brandName, { color: colors.text }]}>Alcancía Móvil</Text></View>
         <Pressable onPress={finish} style={styles.skip}><Text style={[styles.skipText, { color: colors.muted }]}>Saltar tutorial</Text></Pressable>
         <View style={styles.content}>
