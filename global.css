@@ -30,6 +30,6 @@ body::before, body::after {
 body::before { top: 8%; left: -70px; background: #00F0FF; }
 body::after { right: -70px; bottom: 12%; background: #B46CFF; }
 
-body { font-family: 'Courier New', 'SFMono-Regular', Consolas, monospace; }
+body { font-family: var(--font-cyber, 'Courier New'), 'SFMono-Regular', Consolas, monospace; }
 
 * { box-sizing: border-box; }

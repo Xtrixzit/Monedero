@@ -35,6 +35,8 @@ La siguiente capa de identidad se denomina **Vault Terminal**: una tipografía m
 
 La revisión visual reemplaza el verde fósforo por cian eléctrico, violeta ultravioleta y rosa glitch. El logo de alcancía se convierte en una mascota cyberpunk con visor, antenas, fragmentos de interferencia y circuitos, conservando una silueta reconocible en tamaños pequeños. La tipografía usa una familia monoespaciada de sistema con tracking y etiquetas en mayúsculas para conservar compatibilidad nativa sin depender de fuentes externas frágiles.
 
+La función de paleta ahora es un selector de identidad persistente separado del modo claro/oscuro. Incluye Tokyo Cyberpunk, Ugly Cash, Watch Dogs Urbano, Synthwave 2088 y Matrix Terminal. Cada identidad cambia tokens, familia tipográfica, etiquetas y escena vectorial de fondo; los componentes de botón, gestos y bucles de animación se comparten para conservar la misma interacción.
+
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño

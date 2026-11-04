@@ -1,13 +1,15 @@
 import { useEffect, useMemo } from "react";
 import { Animated, StyleSheet, View } from "react-native";
-import Svg, { Circle, Line, Path, Polygon, Rect, Text as SvgText } from "react-native-svg";
+import Svg, { Circle, G, Line, Path, Polygon, Rect, Text as SvgText } from "react-native-svg";
 
 import { useColors } from "@/hooks/use-colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { useThemeContext } from "@/lib/theme-provider";
 
 export function CyberpunkBackdrop() {
   const colors = useColors();
   const scheme = useColorScheme();
+  const { themePreset } = useThemeContext();
   const pulse = useMemo(() => new Animated.Value(0), []);
   useEffect(() => {
     const loop = Animated.loop(Animated.sequence([
@@ -18,14 +20,38 @@ export function CyberpunkBackdrop() {
     return () => { loop.stop(); pulse.stopAnimation(); };
   }, [pulse]);
 
-  const ink = scheme === "dark" ? "#FFFFFF" : "#08140E";
-  const neon = scheme === "dark" ? "#00F0FF" : "#007F9E";
-  const cyan = scheme === "dark" ? "#49E7FF" : "#087EA4";
+  const ink = colors.text;
+  const neon = colors.primary;
+  const cyan = colors.income;
+  const accent = colors.secondary;
+  const alert = colors.expense;
   const opacity = scheme === "dark" ? 0.24 : 0.09;
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [opacity * 0.7, opacity] }), transform: [{ translateY: pulse.interpolate({ inputRange: [0, 1], outputRange: [0, -5] }) }] }]}>
-        <Svg width="100%" height="100%" viewBox="0 0 390 844" preserveAspectRatio="none">
+          <Svg width="100%" height="100%" viewBox="0 0 390 844" preserveAspectRatio="none">
+          {themePreset === "watchdogs" ? <G opacity={0.9}>
+            <Rect x="18" y="70" width="150" height="92" fill="none" stroke={neon} strokeWidth="1.5" strokeDasharray="5 4" />
+            <Line x1="18" y1="112" x2="168" y2="112" stroke={cyan} strokeWidth="1" /><Line x1="92" y1="70" x2="92" y2="162" stroke={cyan} strokeWidth="1" />
+            <Circle cx="92" cy="112" r="18" fill="none" stroke={alert} strokeWidth="2" /><Circle cx="92" cy="112" r="4" fill={alert} />
+            <SvgText x="28" y="90" fill={neon} fontSize="8" fontFamily="monospace">CITY_NET // NODE 07</SvgText>
+            <Path d="M20 454h74l24-28h82l26 28h145" fill="none" stroke={accent} strokeWidth="2" strokeDasharray="4 7" />
+          </G> : null}
+          {themePreset === "ugly" ? <G opacity={0.9}>
+            <Path d="M22 250 l30-28 31 28-31 28z" fill="none" stroke={neon} strokeWidth="4" transform="rotate(-8 52 250)" />
+            <SvgText x="24" y="304" fill={alert} fontSize="18" fontWeight="900" fontFamily="sans-serif">CASH!</SvgText>
+            <Path d="M248 330 l23-31 24 31-24 31z" fill="none" stroke={accent} strokeWidth="4" />
+            <Line x1="22" y1="420" x2="168" y2="420" stroke={neon} strokeWidth="5" strokeDasharray="14 8" />
+          </G> : null}
+          {themePreset === "synthwave" ? <G opacity={0.9}>
+            <Circle cx="194" cy="214" r="58" fill={alert} opacity={0.18} stroke={alert} strokeWidth="2" />
+            {[0, 1, 2, 3, 4].map((index) => <Line key={`sun-${index}`} x1="145" y1={186 + index * 12} x2="243" y2={186 + index * 12} stroke={alert} strokeWidth="2" />)}
+            <Path d="M0 470 L390 470 M0 500 L390 500 M0 540 L390 540" stroke={accent} strokeWidth="1" opacity={0.8} />
+          </G> : null}
+          {themePreset === "matrix" ? <G opacity={0.78}>
+            {[22, 54, 86, 118, 150, 182, 214, 246, 278, 310, 342, 374].map((x, index) => <Line key={`rain-${x}`} x1={x} y1={40 + (index % 4) * 18} x2={x} y2={310 + (index % 5) * 20} stroke={neon} strokeWidth={index % 3 === 0 ? 2 : 1} strokeDasharray="3 10" />)}
+            <SvgText x="24" y="360" fill={neon} fontSize="9" fontFamily="monospace">01001100 45444747 01001111</SvgText>
+          </G> : null}
           {/* Grid de terminal y rutas de transferencia */}
           <Path d="M-20 126 C 42 76, 96 164, 154 106 S 276 45, 420 118" fill="none" stroke={neon} strokeWidth="3" strokeLinecap="round" />
           <Path d="M-16 138 C 42 91, 95 178, 156 120 S 278 59, 420 132" fill="none" stroke={cyan} strokeWidth="1.4" strokeDasharray="7 8" />
@@ -62,7 +88,7 @@ export function CyberpunkBackdrop() {
           <Line x1="0" y1="738" x2="390" y2="690" stroke={neon} strokeWidth="2" />
           <Line x1="0" y1="760" x2="390" y2="712" stroke={cyan} strokeWidth="1" strokeDasharray="8 10" />
           <Path d="M72 704 l12 -20 12 20 -12 20 z M161 691 l12 -28 12 28 -12 28 z M278 677 l15 -36 15 36 -15 36 z" fill="none" stroke={ink} strokeWidth="2" />
-          <SvgText x="18" y="814" fill={neon} fontSize="8" fontFamily="monospace" letterSpacing="1.5">// MONEY IS CODE // TRUST LOCAL //</SvgText>
+          <SvgText x="18" y="814" fill={neon} fontSize="8" fontFamily="monospace" letterSpacing="1.5">{"// MONEY IS CODE // TRUST LOCAL //"}</SvgText>
         </Svg>
       </Animated.View>
     </View>
