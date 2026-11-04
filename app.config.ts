@@ -49,7 +49,7 @@ const config: ExpoConfig = {
   plugins: [
     "expo-asset",
     "expo-router",
-    ["expo-notifications", { icon: "./assets/images/android-icon-monochrome.png", color: "#7CFFCB" }],
+    ["expo-notifications", { icon: "./assets/images/android-icon-monochrome.png", color: "#00F0FF" }],
     ["expo-splash-screen", { image: "./assets/images/splash-icon.png", imageWidth: 200, resizeMode: "contain", backgroundColor: "#FFFFFF", dark: { backgroundColor: "#000000" } }],
     ["expo-build-properties", { android: { buildArchs: ["armeabi-v7a", "arm64-v8a"], minSdkVersion: 24 } }],
   ],

@@ -27,8 +27,8 @@ body::before, body::after {
   filter: blur(28px);
 }
 
-body::before { top: 8%; left: -70px; background: #B6FF00; }
-body::after { right: -70px; bottom: 12%; background: #49E7FF; }
+body::before { top: 8%; left: -70px; background: #00F0FF; }
+body::after { right: -70px; bottom: 12%; background: #B46CFF; }
 
 body { font-family: 'Courier New', 'SFMono-Regular', Consolas, monospace; }
 

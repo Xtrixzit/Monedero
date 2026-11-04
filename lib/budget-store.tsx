@@ -154,7 +154,7 @@ function normalizeData(raw: unknown): BudgetData | null {
     if (!item || typeof item !== "object") return false;
     const goal = item as SavingsGoal;
     return Boolean(goal.id && goal.name?.trim()) && Number(goal.target) > 0 && Number(goal.saved) >= 0;
-  }).map((item) => ({ ...item, name: item.name.trim(), target: Number(item.target), saved: Number(item.saved), color: item.color || "#B6FF00" }));
+  }).map((item) => ({ ...item, name: item.name.trim(), target: Number(item.target), saved: Number(item.saved), color: item.color || "#00F0FF" }));
   const recurring = (Array.isArray(candidate.recurring) ? candidate.recurring : []).filter((item): item is RecurringExpense => {
     if (!item || typeof item !== "object") return false;
     const expense = item as RecurringExpense;

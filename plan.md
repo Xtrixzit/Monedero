@@ -33,6 +33,8 @@ El fondo persistente añade una ilustración vectorial Tokyo cyberpunk —cables
 
 La siguiente capa de identidad se denomina **Vault Terminal**: una tipografía monoespaciada de sistema, etiquetas con sintaxis `VAULT://` y una bóveda bancaria vectorial integrada en el fondo. Circuitos, columnas, escudo, ledger local y paneles de código aparecen en todas las superficies sin bloquear gestos; el verde fósforo marca seguridad y margen, el cian marca operaciones y el magenta queda reservado para alertas.
 
+La revisión visual reemplaza el verde fósforo por cian eléctrico, violeta ultravioleta y rosa glitch. El logo de alcancía se convierte en una mascota cyberpunk con visor, antenas, fragmentos de interferencia y circuitos, conservando una silueta reconocible en tamaños pequeños. La tipografía usa una familia monoespaciada de sistema con tracking y etiquetas en mayúsculas para conservar compatibilidad nativa sin depender de fuentes externas frágiles.
+
 La dirección visual aprobada es **Liquid Glass Neón**: superficies translúcidas inspiradas en iPhone, acentos eléctricos y visualizaciones vibrantes. La app ofrece tema claro, oscuro y automático para que cada persona elija fondo blanco, negro o el tema del dispositivo.
 
 ## Diseño

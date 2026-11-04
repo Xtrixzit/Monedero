@@ -54,6 +54,7 @@
 - [x] La paleta global se actualiza para ambos temas con estética de póster fintech: crema/blanco cálido o negro carbón, rosa neón, lima y violeta.
 - [x] Tarjetas, encabezados, botones y fondos comparten contornos, radios, peso tipográfico y transparencias coherentes con la referencia visual.
 - [x] La identidad Vault Terminal usa tipografía monoespaciada tipo hacker, etiquetas `VAULT://`, nomenclatura de ledger y una bóveda bancaria vectorial persistente con circuitos, escudo, skyline y paneles de código integrada en todas las pantallas, tutorial y bloqueo local.
+- [x] La revisión cyberpunk sustituye el verde por cian eléctrico, violeta ultravioleta y rosa glitch; el logo es una alcancía con visor, antenas y circuitos, y la tipografía conserva una familia monoespaciada futurista compatible con iOS, Android y Web.
 
 ## Preparación para Google Play
 - [ ] Publicar una política de privacidad HTTPS y enlazarla desde Ajustes y la ficha de Play Store.

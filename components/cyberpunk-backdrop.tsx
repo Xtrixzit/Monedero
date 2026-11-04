@@ -19,7 +19,7 @@ export function CyberpunkBackdrop() {
   }, [pulse]);
 
   const ink = scheme === "dark" ? "#FFFFFF" : "#08140E";
-  const neon = scheme === "dark" ? "#B6FF00" : "#176B52";
+  const neon = scheme === "dark" ? "#00F0FF" : "#007F9E";
   const cyan = scheme === "dark" ? "#49E7FF" : "#087EA4";
   const opacity = scheme === "dark" ? 0.24 : 0.09;
   return (
