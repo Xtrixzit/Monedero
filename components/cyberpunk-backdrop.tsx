@@ -40,26 +40,48 @@ export function CyberpunkBackdrop() {
   const opacity = scheme === "dark" ? 0.38 : 0.22;
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <Animated.View style={[StyleSheet.absoluteFill, { opacity: flicker.interpolate({ inputRange: [0, 1], outputRange: [0.28, 0.68] }), transform: [{ translateX: drift.interpolate({ inputRange: [0, 1], outputRange: [-10, 10] }) }] }]}>
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: flicker.interpolate({ inputRange: [0, 1], outputRange: [0.58, 0.9] }), transform: [{ translateX: drift.interpolate({ inputRange: [0, 1], outputRange: [-10, 10] }) }] }]}>
         <Svg width="100%" height="100%" viewBox="0 0 390 844" preserveAspectRatio="none">
           <Defs><LinearGradient id="floatGlow" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor={neon} stopOpacity="0.65" /><Stop offset="1" stopColor={accent} stopOpacity="0.05" /></LinearGradient></Defs>
           {themePreset === "cyberpunk" ? <G>
+            <Rect x="12" y="24" width="174" height="164" rx="22" fill="url(#floatGlow)" opacity="0.52" />
+            <Polygon points="26,148 70,42 112,122 150,58 178,154" fill={cyan} opacity="0.2" />
+            <Circle cx="138" cy="78" r="26" fill="none" stroke={alert} strokeWidth="5" opacity="0.7" />
+            <Path d="M142 53l-16 26 17 0-14 27" fill="none" stroke={alert} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <SvgText x="28" y="174" fill={neon} fontSize="10" fontWeight="900" fontFamily="monospace">NIGHT CITY // 2077</SvgText>
             <Ellipse cx="58" cy="190" rx="42" ry="18" fill="url(#floatGlow)" opacity="0.18" />
             <Polygon points="300,54 350,32 374,76 328,94" fill="url(#floatGlow)" opacity="0.22" />
             <Circle cx="350" cy="590" r="20" fill="none" stroke={cyan} strokeWidth="2" strokeDasharray="3 6" />
           </G> : null}
           {themePreset === "ugly" ? <G>
+            <Path d="M8 32 Q72 2 140 38 T264 28 T382 54 L370 194 Q292 164 218 190 T74 174 L8 202Z" fill={alert} opacity="0.42" />
+            <Rect x="26" y="54" width="142" height="82" rx="7" fill={neon} opacity="0.85" transform="rotate(-7 97 95)" />
+            <SvgText x="42" y="103" fill={colors.background} fontSize="24" fontWeight="900" fontFamily="sans-serif" transform="rotate(-7 97 95)">UGLY</SvgText>
+            <SvgText x="30" y="174" fill={neon} fontSize="12" fontWeight="900" fontFamily="sans-serif">CASH // STREET LEDGER</SvgText>
             <Circle cx="326" cy="204" r="15" fill={alert} opacity="0.24" /><Circle cx="350" cy="222" r="7" fill={neon} opacity="0.32" />
             <Path d="M36 760c18-30 35-30 52 0 18-30 35-30 52 0" fill="none" stroke={accent} strokeWidth="7" strokeLinecap="round" opacity="0.42" />
           </G> : null}
           {themePreset === "watchdogs" ? <G>
+            <Rect x="10" y="24" width="370" height="164" rx="12" fill="url(#floatGlow)" opacity="0.4" stroke={neon} strokeWidth="3" />
+            <Path d="M26 44h34M26 44v34M364 44h-34M364 44v34M26 168h34M26 168v-34M364 168h-34M364 168v-34" fill="none" stroke={alert} strokeWidth="4" />
+            <Circle cx="195" cy="106" r="44" fill={colors.background} opacity="0.84" stroke={alert} strokeWidth="4" />
+            <Circle cx="195" cy="106" r="13" fill={alert} /><Circle cx="195" cy="106" r="29" fill="none" stroke={cyan} strokeWidth="3" strokeDasharray="5 7" />
+            <SvgText x="32" y="154" fill={neon} fontSize="10" fontFamily="monospace">CITY_NET // LIVE TRACE</SvgText>
             <Rect x="270" y="190" width="92" height="44" rx="5" fill="url(#floatGlow)" opacity="0.28" />
             <Circle cx="315" cy="212" r="9" fill="none" stroke={alert} strokeWidth="2" /><Circle cx="315" cy="212" r="3" fill={alert} />
           </G> : null}
           {themePreset === "synthwave" ? <G>
+            <Circle cx="195" cy="112" r="92" fill="url(#floatGlow)" opacity="0.52" stroke={alert} strokeWidth="4" />
+            {[0, 1, 2, 3, 4, 5].map((index) => <Line key={`hero-sun-${index}`} x1="106" y1={78 + index * 13} x2="284" y2={78 + index * 13} stroke={colors.background} strokeWidth="4" opacity="0.65" />)}
+            <Path d="M0 218 L80 154 146 208 206 132 268 206 334 150 390 214V274H0Z" fill={accent} opacity="0.52" />
+            <SvgText x="106" y="246" fill={alert} fontSize="12" fontWeight="900" fontFamily="monospace">SYNTHWAVE // 2088</SvgText>
             <Ellipse cx="72" cy="170" rx="35" ry="12" fill={accent} opacity="0.3" /><Ellipse cx="320" cy="380" rx="44" ry="16" fill={alert} opacity="0.2" />
           </G> : null}
           {themePreset === "matrix" ? <G>
+            <Rect x="12" y="24" width="366" height="166" rx="10" fill={colors.background} opacity="0.9" stroke={neon} strokeWidth="3" />
+            <SvgText x="30" y="56" fill={neon} fontSize="11" fontFamily="monospace">MATRIX // LOCAL VAULT</SvgText>
+            {Array.from({ length: 7 }).map((_, index) => <SvgText key={`hero-code-${index}`} x={30 + (index % 2) * 184} y={82 + (index % 4) * 23} fill={index % 2 ? cyan : neon} fontSize="12" fontFamily="monospace">{index % 2 ? "0101 1100 0011" : "ACCESS_GRANTED"}</SvgText>)}
+            <Rect x="300" y="46" width="54" height="54" fill={neon} opacity="0.22" /><Path d="M312 74l10 10 20-27" fill="none" stroke={neon} strokeWidth="5" />
             <Rect x="22" y="214" width="118" height="54" fill="url(#floatGlow)" opacity="0.18" /><Rect x="246" y="548" width="120" height="68" fill="url(#floatGlow)" opacity="0.2" />
           </G> : null}
         </Svg>
